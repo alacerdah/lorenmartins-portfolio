@@ -1,0 +1,171 @@
+---
+// Portfólio em inglês (/en/), focado em UGC para apps. Todos os textos e números ficam aqui em cima.
+// Números com `null` aparecem como "[ to confirm ]" na prévia: preencha com os dados das contas antes de publicar.
+import Layout from '../layouts/Layout.astro';
+import Sparkle from './Sparkle.astro';
+
+const EMAIL = "contatolorenmartins@gmail.com";
+const WHATSAPP = "5534991670558";
+const INSTAGRAM = "https://www.instagram.com/bylorenmartins";
+
+// números somados das contas dos apps (Instagram, TikTok, YouTube e Facebook)
+const totals = {
+  views: null as string | null, // ex.: "12M+"
+  interactions: null as string | null, // curtidas + comentários + compartilhamentos
+  videos: null as string | null, // vídeos publicados nas contas dos apps
+};
+
+type App = { name: string; logo: string; category: string; handle: string; platforms: string[]; since: string | null; views: string | null; note?: string };
+const apps: App[] = [
+  { name: "Pure", logo: "/images/logos/pure.png", category: "Dating app", handle: "@ceulilac", platforms: ["Instagram", "TikTok"], since: null, views: null },
+  { name: "LingoPanda", logo: "/images/logos/marca-panda.png", category: "Language learning app · Spanish", handle: "@loeespanhol", platforms: ["Instagram", "TikTok", "YouTube", "Facebook"], since: null, views: null },
+  { name: "Tell No One", logo: "/images/logos/tell-no-one.png", category: "App", handle: "@tellnoonelorena", platforms: ["Instagram", "TikTok", "YouTube"], since: null, views: null },
+];
+
+// outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
+const otherApps = [
+  { name: "InfinitePay", type: "Payments app" },
+  { name: "Zapia AI", type: "AI assistant" },
+  { name: "Disney+", type: "Streaming" },
+  { name: "Howzit English", type: "English school" },
+  { name: "Tour SJC", type: "Experience app" },
+  { name: "PuggyWare", type: "Tech" },
+];
+
+const formats = [
+  { tag: "15–30s", title: "Screen walkthrough", text: "I show the app on screen, step by step, solving one real problem." },
+  { tag: "20–45s", title: "Honest review", text: "Talking to camera about how I actually use the app day to day." },
+  { tag: "15–30s", title: "POV & daily routine", text: "The app shows up naturally in a moment of my day." },
+  { tag: "Trends", title: "Humor & trends", text: "Relatable situations and trends adapted to what the app does." },
+  { tag: "3s", title: "Hook variations", text: "Several openings for the same video, ready to A/B test in ads." },
+  { tag: "9:16", title: "Feed-ready", text: "Vertical, captioned and edited for Reels, TikTok and Shorts." },
+];
+
+const pending = (v: string | null) => v ?? "[ to confirm ]";
+---
+
+<Layout title="Loren Martins · UGC creator for apps" description="UGC creator for apps and tech: short videos that show your app being used for real." lang="en">
+  <header class="sticky top-0 z-30 border-b border-wine/15 bg-offwhite/90 backdrop-blur">
+    <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-6 py-3">
+      <a href="#" class="font-display text-xl whitespace-nowrap text-wine italic sm:text-2xl">Loren Martins</a>
+      <nav class="hidden items-center gap-7 text-[15px] font-medium md:flex">
+        <a href="#apps" class="text-wine hover:text-wine-deep">Apps</a>
+        <a href="#formats" class="text-wine hover:text-wine-deep">Formats</a>
+        <a href="#contact" class="text-wine hover:text-wine-deep">Contact</a>
+      </nav>
+      <div role="group" aria-label="Language" class="flex rounded-full border-[1.5px] border-wine p-0.5 text-xs font-semibold">
+        <a href="/portfolio" hreflang="pt-BR" aria-label="Português" class="flex min-h-10 min-w-10 items-center justify-center rounded-full px-2 text-wine">PT</a>
+        <a href="/en/" hreflang="en" aria-label="English" aria-current="true" class="flex min-h-10 min-w-10 items-center justify-center rounded-full bg-wine px-2 text-offwhite">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="overflow-x-clip">
+    <!-- HERO -->
+    <section class="mx-auto grid max-w-[1180px] items-center gap-10 px-6 pt-10 pb-14 md:grid-cols-[1.4fr_1fr] md:pt-16">
+      <div class="flex flex-col gap-5">
+        <div class="flex flex-wrap gap-2">
+          <span class="rounded-full bg-rose px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] text-wine uppercase">UGC creator</span>
+          <span class="rounded-full bg-sky px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] text-wine uppercase">Apps & tech</span>
+        </div>
+        <h1 class="font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] text-wine">Loren <span class="italic">Martins</span></h1>
+        <p class="max-w-xl text-xl leading-relaxed">Short videos that show your app being used for real, by a real person. I run app accounts end to end, from the idea to the posted video.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#contact" class="inline-flex min-h-12 items-center justify-center rounded-full bg-wine px-7 font-semibold text-offwhite transition-transform hover:-translate-y-0.5">Let's work together</a>
+          <a href="#apps" class="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-wine px-7 font-semibold text-wine transition-transform hover:-translate-y-0.5">See the apps</a>
+        </div>
+      </div>
+      <div class="relative mx-auto aspect-[4/5] w-full max-w-[340px]">
+        <Sparkle class="sparkle-animate absolute top-6 -left-8 z-10 h-10 w-10 text-wine" style="--sparkle-dur: 2.4s;" />
+        <div aria-hidden="true" class="stripes absolute inset-0 translate-x-3 rounded-t-[50%_40%] border-x-[1.5px] border-t-[1.5px] border-wine" style="--stripe-w: 22px; --stripe-angle: 270deg;"></div>
+        <div class="absolute inset-0 overflow-hidden rounded-t-[50%_40%] border-x-[1.5px] border-t-[1.5px] border-wine bg-sky">
+          <img src="/images/loren.webp" alt="Loren Martins smiling, resting her chin on her hand" class="h-full w-full object-cover" />
+        </div>
+        <span class="absolute bottom-6 -left-4 z-10 -rotate-6 rounded-full border-[1.5px] border-wine bg-offwhite px-3 py-1 text-sm font-bold text-wine shadow-[3px_3px_0_var(--color-wine)]">● REC · 9:16</span>
+      </div>
+    </section>
+
+    <!-- NÚMEROS -->
+    <section class="border-y-[1.5px] border-wine bg-wine text-offwhite">
+      <ul class="mx-auto grid max-w-[1180px] gap-px bg-offwhite/20 sm:grid-cols-3">
+        {[
+          { value: totals.views, label: "views across the Pure, LingoPanda and Tell No One accounts" },
+          { value: totals.interactions, label: "likes, comments and shares" },
+          { value: totals.videos, label: "videos posted for apps" },
+        ].map((s) => (
+          <li class="flex flex-col gap-1 bg-wine px-6 py-8">
+            <span class={`font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none ${s.value ? "text-rose" : "text-sky"}`}>{pending(s.value)}</span>
+            <span class="text-sm leading-snug text-offwhite/85">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- APPS -->
+    <section id="apps" class="mx-auto max-w-[1180px] scroll-mt-20 px-6 py-16">
+      <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Apps I work with</p>
+      <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine">Content made for people who <span class="italic">download apps from the feed</span></h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-3">
+        {apps.map((app, i) => (
+          <li class={`hard-shadow flex flex-col gap-4 rounded-[28px] border-[1.5px] border-wine p-6 ${i % 2 ? "bg-sky" : "bg-rose"}`}>
+            <div class="flex items-center gap-3">
+              <img src={app.logo} alt="" width="56" height="56" class="h-14 w-14 rounded-full border-[1.5px] border-wine bg-offwhite object-cover" />
+              <div>
+                <p class="font-display text-2xl leading-tight text-wine">{app.name}</p>
+                <p class="text-sm text-wine-soft">{app.category}</p>
+              </div>
+            </div>
+            <div>
+              <p class={`font-display text-4xl leading-none ${app.views ? "text-wine" : "text-wine/60"}`}>{pending(app.views)}</p>
+              <p class="mt-1 text-sm">views{app.since ? ` since ${app.since}` : ""}</p>
+            </div>
+            <div class="mt-auto flex flex-col gap-2 border-t-[1.5px] border-wine/20 pt-4">
+              <p class="font-semibold text-wine">{app.handle}</p>
+              <ul class="flex flex-wrap gap-1.5">
+                {app.platforms.map((p) => <li class="rounded-full border border-wine/30 bg-offwhite px-2.5 py-0.5 text-xs font-semibold text-wine">{p}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-14">
+        <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Other apps & tech brands</p>
+        <ul class="mt-4 flex flex-wrap gap-3">
+          {otherApps.map((a) => (
+            <li class="rounded-full border-[1.5px] border-wine bg-offwhite px-4 py-2 text-sm"><strong class="text-wine">{a.name}</strong> <span class="text-wine-soft">· {a.type}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- FORMATOS -->
+    <section id="formats" class="stripes scroll-mt-20 border-y-[1.5px] border-wine px-6 py-16">
+      <div class="mx-auto max-w-[1180px] rounded-[36px] border-[1.5px] border-wine bg-offwhite p-6 hard-shadow sm:p-10">
+        <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">What I deliver</p>
+        <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine"><span class="italic">Formats</span></h2>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {formats.map((f, i) => (
+            <li class="flex flex-col gap-2 rounded-[22px] border-[1.5px] border-wine bg-offwhite p-5">
+              <span class={`w-fit rounded-full border-[1.5px] border-wine px-3 py-0.5 text-sm font-bold text-wine ${i % 2 ? "bg-sky" : "bg-rose"}`}>{f.tag}</span>
+              <p class="font-display text-2xl text-wine">{f.title}</p>
+              <p class="leading-relaxed text-wine-soft">{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contact" class="scroll-mt-20 bg-wine px-6 py-16 text-center text-offwhite">
+      <h2 class="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-tight text-rose">Your app in my <span class="italic text-sky">next video?</span></h2>
+      <p class="mx-auto mt-3 max-w-xl text-lg text-offwhite/85">Message me to talk about formats, timelines and rates.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={`mailto:${EMAIL}`} class="rounded-full bg-rose px-6 py-3 font-semibold text-wine">{EMAIL}</a>
+        <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" class="rounded-full border-[1.5px] border-offwhite px-6 py-3 font-semibold">WhatsApp</a>
+        <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" class="rounded-full border-[1.5px] border-offwhite px-6 py-3 font-semibold">Instagram ↗</a>
+      </div>
+      <p class="mt-10 text-sm text-offwhite/70">Loren Martins · UGC for apps · @bylorenmartins</p>
+    </section>
+  </main>
+</Layout>
