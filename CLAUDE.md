@@ -22,12 +22,13 @@ src/
   pages/
     index.astro          ← página inicial (lorenmartins.com.br): links pra marcas (portfólio, mídia kit) e creators (mentoria); `MIDIA_KIT`, `MENTORIA_LINK` e textos no topo
     portfolio.astro      ← portfólio em português (`<Home lang="pt" />`), em /portfolio
-    en/index.astro       ← portfólio em inglês (`<Home lang="en" />`), em /en/
+    en/index.astro       ← portfólio em inglês, focado em UGC para apps (`<AppsHome />`), em /en/
     mentoria.astro       ← página de venda da mentoria; preço (`PRECO_MENTORIA`), WhatsApp e textos ficam no topo do arquivo
   layouts/
     Layout.astro         ← shell HTML, meta tags, Google Fonts, IntersectionObserver
   components/
     Home.astro           ← a página inteira (TODOS os dados ficam no frontmatter)
+    AppsHome.astro       ← portfólio em inglês para apps: números das contas (Pure, LingoPanda, Tell No One), apps, vídeos em destaque, formatos e contato; dados no topo do arquivo
     ProfileStats.astro   ← seção "Mídia kit" do portfólio (#midia-kit): números do Instagram, gráficos, público e redes; lê os números de src/data/instagram.json
     Photo.astro          ← imagem com placeholder (ícone + legenda quando sem src)
     VideoFrame.astro     ← moldura 9:16 com embed do Instagram (ou placeholder)
@@ -50,7 +51,7 @@ public/
 
 ## Como editar conteúdo
 
-**Tudo que muda no site** (textos, fotos, marcas, nichos, cases, links de contato) fica no topo do frontmatter de `src/components/Home.astro`, nas constantes. Textos com tradução usam `t("português", "english")`; `/portfolio` e `/en/` renderizam esse mesmo componente:
+**Tudo que muda no site** (textos, fotos, marcas, nichos, cases, links de contato) fica no topo do frontmatter de `src/components/Home.astro`, nas constantes. Textos com tradução usam `t("português", "english")`; `/portfolio` renderiza esse componente (a versão em inglês, `/en/`, usa `AppsHome.astro`):
 
 | Constante | O que controla |
 |---|---|
