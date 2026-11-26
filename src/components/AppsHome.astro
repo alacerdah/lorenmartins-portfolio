@@ -8,19 +8,48 @@ const EMAIL = "contatolorenmartins@gmail.com";
 const WHATSAPP = "5534991670558";
 const INSTAGRAM = "https://www.instagram.com/bylorenmartins";
 
-// números somados das contas dos apps (Instagram, TikTok, YouTube e Facebook)
-const totals = {
-  views: null as string | null, // ex.: "12M+"
-  interactions: null as string | null, // curtidas + comentários + compartilhamentos
-  videos: null as string | null, // vídeos publicados nas contas dos apps
-};
-
-type App = { name: string; logo: string; category: string; handle: string; platforms: string[]; since: string | null; views: string | null; note?: string };
+// números de cada conta, por rede. `null` = ainda não veio; enquanto faltar alguma rede, o total do app
+// e o total geral aparecem como "[ to confirm ]" (nunca um total parcial)
+type Platform = { name: string; views: number | null; likes?: number | null; comments?: number | null; shares?: number | null; source?: string };
+type App = { name: string; logo: string; category: string; handle: string; since: string | null; platforms: Platform[] };
 const apps: App[] = [
-  { name: "Pure", logo: "/images/logos/pure.png", category: "Dating app", handle: "@ceulilac", platforms: ["Instagram", "TikTok"], since: null, views: null },
-  { name: "LingoPanda", logo: "/images/logos/marca-panda.png", category: "Language learning app · Spanish", handle: "@loeespanhol", platforms: ["Instagram", "TikTok", "YouTube", "Facebook"], since: null, views: null },
-  { name: "Tell No One", logo: "/images/logos/tell-no-one.png", category: "Study app", handle: "@tellnoonelorena", platforms: ["Instagram", "TikTok", "YouTube"], since: null, views: null },
+  {
+    name: "Pure", logo: "/images/logos/pure.png", category: "Dating app", handle: "@ceulilac", since: null,
+    platforms: [{ name: "Instagram", views: null }, { name: "TikTok", views: null }],
+  },
+  {
+    name: "LingoPanda", logo: "/images/logos/marca-panda.png", category: "Language learning app · Spanish", handle: "@loeespanhol", since: null,
+    platforms: [
+      { name: "Instagram", views: null },
+      // TikTok Análise, 365 dias (26/11/2025 a 25/11/2026)
+      { name: "TikTok", views: 237_900, likes: 13_100, comments: 216, shares: 228, source: "TikTok Analytics, last 365 days" },
+      // YouTube Analytics, todo o período; 523 inscritos
+      { name: "YouTube", views: 334_600, likes: 7_600, comments: 82, source: "YouTube Analytics, all time" },
+      { name: "Facebook", views: null },
+    ],
+  },
+  {
+    name: "Tell No One", logo: "/images/logos/tell-no-one.png", category: "Study app", handle: "@tellnoonelorena", since: null,
+    platforms: [{ name: "Instagram", views: null }, { name: "TikTok", views: null }, { name: "YouTube", views: null }],
+  },
 ];
+const videosPosted: number | null = null; // vídeos publicados nas contas dos apps
+
+// soma só quando todos os valores existem
+const sum = (xs: (number | null | undefined)[]) => (xs.every((x) => typeof x === "number") ? (xs as number[]).reduce((a, b) => a + b, 0) : null);
+// 572.500 → "572K+", 1.234.000 → "1.2M+" (arredonda pra baixo, pra nunca exagerar)
+const short = (n: number | null) => {
+  if (n == null) return null;
+  if (n >= 1_000_000) return `${Math.floor(n / 100_000) / 10}M+`;
+  if (n >= 1_000) return `${Math.floor(n / 1_000)}K+`;
+  return String(n);
+};
+const appViews = apps.map((a) => sum(a.platforms.map((p) => p.views)));
+const totals = {
+  views: short(sum(appViews)),
+  interactions: short(sum(apps.flatMap((a) => a.platforms.map((p) => sum([p.likes, p.comments, p.shares]))))),
+  videos: videosPosted == null ? null : String(videosPosted),
+};
 
 // outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
 const otherApps = [
@@ -106,7 +135,9 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Apps I work with</p>
       <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine">Content made for people who <span class="italic">download apps from the feed</span></h2>
       <ul class="mt-10 grid gap-6 md:grid-cols-3">
-        {apps.map((app, i) => (
+        {apps.map((app, i) => {
+          const views = short(appViews[i]);
+          return (
           <li class={`hard-shadow flex flex-col gap-4 rounded-[28px] border-[1.5px] border-wine p-6 ${i % 2 ? "bg-sky" : "bg-rose"}`}>
             <div class="flex items-center gap-3">
               <img src={app.logo} alt="" width="56" height="56" class="h-14 w-14 rounded-full border-[1.5px] border-wine bg-offwhite object-cover" />
@@ -116,17 +147,18 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
               </div>
             </div>
             <div>
-              <p class={`font-display text-4xl leading-none ${app.views ? "text-wine" : "text-wine/60"}`}>{pending(app.views)}</p>
+              <p class={`font-display text-4xl leading-none ${views ? "text-wine" : "text-wine/60"}`}>{pending(views)}</p>
               <p class="mt-1 text-sm">views{app.since ? ` since ${app.since}` : ""}</p>
             </div>
             <div class="mt-auto flex flex-col gap-2 border-t-[1.5px] border-wine/20 pt-4">
               <p class="font-semibold text-wine">{app.handle}</p>
               <ul class="flex flex-wrap gap-1.5">
-                {app.platforms.map((p) => <li class="rounded-full border border-wine/30 bg-offwhite px-2.5 py-0.5 text-xs font-semibold text-wine">{p}</li>)}
+                {app.platforms.map((p) => <li class="rounded-full border border-wine/30 bg-offwhite px-2.5 py-0.5 text-xs font-semibold text-wine">{p.name}</li>)}
               </ul>
             </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
 
       <div class="mt-14">
