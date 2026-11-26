@@ -147,8 +147,7 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
               </div>
             </div>
             <div>
-              <p class={`font-display text-4xl leading-none ${views ? "text-wine" : "text-wine/60"}`}>{pending(views)}</p>
-              <p class="mt-1 text-sm">views{app.since ? ` since ${app.since}` : ""}</p>
+              <p class="leading-relaxed">Since <strong class="text-wine">{pending(app.since)}</strong>. Over <strong class="text-wine">{pending(views)}</strong> views.</p>
             </div>
             <div class="mt-auto flex flex-col gap-2 border-t-[1.5px] border-wine/20 pt-4">
               <p class="font-semibold text-wine">{app.handle}</p>
