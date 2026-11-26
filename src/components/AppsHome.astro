@@ -18,9 +18,10 @@ const apps: App[] = [
     platforms: [{ name: "Instagram", views: null }, { name: "TikTok", views: null }],
   },
   {
-    name: "LingoPanda", logo: "/images/logos/marca-panda.png", category: "Language learning app · Spanish", handle: "@loeespanhol", since: null,
+    name: "LingoPanda", logo: "/images/logos/marca-panda.png", category: "Language learning app · Spanish", handle: "@loeespanhol", since: "Sep 2026", // 1º vídeo: YouTube, 30/09/2026
     platforms: [
-      { name: "Instagram", views: null },
+      // soma das views dos 52 Reels do perfil (extensão do Chrome, 26/11/2026); curtidas não encontradas
+      { name: "Instagram", views: 170_492, likes: null, source: "sum of the 52 Reels on the profile" },
       // TikTok Análise, 365 dias (26/11/2025 a 25/11/2026)
       { name: "TikTok", views: 237_900, likes: 13_100, comments: 216, shares: 228, source: "TikTok Analytics, last 365 days" },
       // YouTube Analytics, todo o período; 523 inscritos
