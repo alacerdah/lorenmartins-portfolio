@@ -157,12 +157,6 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
             <div>
               <p class="leading-relaxed">Since <strong class="text-wine">{pending(app.since)}</strong>. Over <strong class="text-wine">{pending(views)}</strong> views.</p>
             </div>
-            <div class="mt-auto flex flex-col gap-2 border-t-[1.5px] border-wine/20 pt-4">
-              <p class="font-semibold text-wine">{app.handle}</p>
-              <ul class="flex flex-wrap gap-1.5">
-                {app.platforms.map((p) => <li class="rounded-full border border-wine/30 bg-offwhite px-2.5 py-0.5 text-xs font-semibold text-wine">{p.name}</li>)}
-              </ul>
-            </div>
           </li>
           );
         })}
