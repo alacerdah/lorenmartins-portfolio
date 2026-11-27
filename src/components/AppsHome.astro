@@ -3,6 +3,7 @@
 // Números com `null` aparecem como "[ to confirm ]" na prévia: preencha com os dados das contas antes de publicar.
 import Layout from '../layouts/Layout.astro';
 import Sparkle from './Sparkle.astro';
+import VideoFrame from './VideoFrame.astro';
 
 const EMAIL = "contatolorenmartins@gmail.com";
 const WHATSAPP = "5534991670558";
@@ -59,6 +60,24 @@ const totals = {
   videos: short(sum(all.map((p) => p.videos))),
 };
 
+// trabalhos selecionados: vídeo + números (só os que vieram dos insights) + link pro post original.
+// `link: null` esconde o botão até o link existir; `stats` vazio = sem números (ex.: vídeo orgânico)
+const selectedWork: { label: string; title: string; src?: string; permalink?: string; stats: { value: string; label: string }[]; note?: string; link: string | null; linkLabel: string }[] = [
+  {
+    label: "Philips · TikTok", title: "My most viewed video", src: "/videos/mais-vistos-philips.mp4",
+    stats: [{ value: "1.3M+", label: "views" }], link: null, linkLabel: "Watch on TikTok ↗",
+  },
+  {
+    label: "LingoPanda · Reels", title: "Most viewed for LingoPanda", permalink: "https://www.instagram.com/reel/DgDQEtuRepS/",
+    stats: [{ value: "33K+", label: "views" }], link: "https://www.instagram.com/reel/DgDQEtuRepS/", linkLabel: "Watch on Instagram ↗",
+  },
+  {
+    label: "Organic · English", title: "GRWM in English", src: "/videos/ingles-grwm.mp4",
+    stats: [], note: "An organic video, so you can see how I talk to an English-speaking audience.", link: null, linkLabel: "Watch on Instagram ↗",
+  },
+];
+const hasEmbeds = selectedWork.some((w) => w.permalink && !w.src);
+
 // outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
 const otherApps = [
   { name: "InfinitePay", type: "Payments app" },
@@ -87,6 +106,7 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       <a href="#" class="font-display text-xl whitespace-nowrap text-wine italic sm:text-2xl">Loren Martins</a>
       <nav class="hidden items-center gap-7 text-[15px] font-medium md:flex">
         <a href="#apps" class="text-wine hover:text-wine-deep">Apps</a>
+        <a href="#work" class="text-wine hover:text-wine-deep">Work</a>
         <a href="#formats" class="text-wine hover:text-wine-deep">Formats</a>
         <a href="#contact" class="text-wine hover:text-wine-deep">Contact</a>
       </nav>
@@ -144,7 +164,6 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine">Content made for people who <span class="italic">download apps from the feed</span></h2>
       <ul class="mt-10 grid gap-6 md:grid-cols-3">
         {apps.map((app, i) => {
-          const views = short(appViews[i])?.replace(/\+$/, "") ?? null; // a frase já diz "Over"
           return (
           <li class={`hard-shadow flex flex-col gap-4 rounded-[28px] border-[1.5px] border-wine p-6 ${i % 2 ? "bg-sky" : "bg-rose"}`}>
             <div class="flex items-center gap-3">
@@ -155,7 +174,7 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
               </div>
             </div>
             <div>
-              <p class="leading-relaxed">Since <strong class="text-wine">{pending(app.since)}</strong>. Over <strong class="text-wine">{pending(views)}</strong> views.</p>
+              <p class="leading-relaxed">Since <strong class="text-wine">{pending(app.since)}</strong></p>
             </div>
           </li>
           );
@@ -167,6 +186,32 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
         <ul class="mt-4 flex flex-wrap gap-3">
           {otherApps.map((a) => (
             <li class="rounded-full border-[1.5px] border-wine bg-offwhite px-4 py-2 text-sm"><strong class="text-wine">{a.name}</strong> <span class="text-wine-soft">· {a.type}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- TRABALHOS SELECIONADOS -->
+    <section id="work" class="scroll-mt-20 border-t-[1.5px] border-wine bg-sky px-6 py-16">
+      <div class="mx-auto max-w-[1180px]">
+        <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Selected work</p>
+        <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine">A few <span class="italic">videos</span></h2>
+        <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {selectedWork.map((w) => (
+            <li class="flex flex-col gap-4">
+              <VideoFrame label={w.label} src={w.src} poster={w.src?.replace(/\.mp4$/, ".jpg")} permalink={w.permalink} class="rounded-[22px] bg-offwhite shadow-[6px_6px_0_var(--color-wine)]" />
+              <div class="flex flex-col gap-2">
+                <p class="text-sm font-semibold tracking-[0.08em] text-wine-soft uppercase">{w.label}</p>
+                <p class="font-display text-2xl leading-tight text-wine">{w.title}</p>
+                {w.stats.length > 0 && (
+                  <ul class="flex flex-wrap gap-x-5 gap-y-1">
+                    {w.stats.map((st) => <li><strong class="font-display text-3xl font-normal text-wine">{st.value}</strong> <span class="text-sm">{st.label}</span></li>)}
+                  </ul>
+                )}
+                {w.note && <p class="leading-relaxed text-wine-soft">{w.note}</p>}
+                {w.link && <a href={w.link} target="_blank" rel="noopener noreferrer" class="w-fit font-semibold text-wine underline underline-offset-4">{w.linkLabel}</a>}
+              </div>
+            </li>
           ))}
         </ul>
       </div>
@@ -201,4 +246,5 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       <p class="mt-10 text-sm text-offwhite/70">Loren Martins · UGC for apps · @bylorenmartins</p>
     </section>
   </main>
+  {hasEmbeds && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
 </Layout>
