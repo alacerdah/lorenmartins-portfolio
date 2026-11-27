@@ -8,33 +8,39 @@ const EMAIL = "contatolorenmartins@gmail.com";
 const WHATSAPP = "5534991670558";
 const INSTAGRAM = "https://www.instagram.com/bylorenmartins";
 
-// números de cada conta, por rede. `null` = ainda não veio; enquanto faltar alguma rede, o total do app
-// e o total geral aparecem como "[ to confirm ]" (nunca um total parcial)
-type Platform = { name: string; views: number | null; likes?: number | null; comments?: number | null; shares?: number | null; source?: string };
+// números de cada conta, por rede (coletados em 26/11/2026 pelos painéis do app e pela extensão do Claude no Chrome).
+// `interactions` = curtidas + comentários + compartilhamentos que deu pra contar (alguns compartilhamentos e comentários
+// não aparecem em público, então é um piso). `null` = ainda não veio: aí o total do app e o geral ficam "[ to confirm ]".
+// Todos os totais arredondam pra baixo e aparecem como "X+", então nunca exageram.
+type Platform = { name: string; views: number | null; videos: number | null; interactions: number | null; source: string };
 type App = { name: string; logo: string; category: string; handle: string; since: string | null; platforms: Platform[] };
 const apps: App[] = [
   {
-    name: "Pure", logo: "/images/logos/pure.png", category: "Dating app", handle: "@ceulilac", since: null,
-    platforms: [{ name: "Instagram", views: null }, { name: "TikTok", views: null }],
+    name: "Pure", logo: "/images/logos/pure.png", category: "Dating app", handle: "@ceulilac", since: "Nov 2026", // 1º vídeo 03/11/2026
+    platforms: [
+      { name: "Instagram", views: 61_071, videos: 23, interactions: 945, source: "sum of 23 Reels (likes + comments)" },
+      { name: "TikTok", views: 5_772, videos: 23, interactions: 356, source: "sum of 23 videos; likes only" },
+    ],
   },
   {
     name: "LingoPanda", logo: "/images/logos/marca-panda.png", category: "Language learning app · Spanish", handle: "@loeespanhol", since: "Sep 2026", // 1º vídeo: YouTube, 30/09/2026
     platforms: [
-      // soma das views dos 52 Reels do perfil (extensão do Chrome, 26/11/2026); curtidas não encontradas
-      { name: "Instagram", views: 170_492, likes: null, source: "sum of the 52 Reels on the profile" },
-      // TikTok Análise, 365 dias (26/11/2025 a 25/11/2026)
-      { name: "TikTok", views: 237_900, likes: 13_100, comments: 216, shares: 228, source: "TikTok Analytics, last 365 days" },
-      // YouTube Analytics, todo o período; 523 inscritos
-      { name: "YouTube", views: 334_600, likes: 7_600, comments: 82, source: "YouTube Analytics, all time" },
-      { name: "Facebook", views: null },
+      { name: "Instagram", views: 171_707, videos: 52, interactions: 6_183, source: "sum of 52 Reels (likes + comments)" },
+      { name: "TikTok", views: 237_900, videos: 49, interactions: 13_544, source: "TikTok Analytics, last 365 days (likes + comments + shares)" },
+      { name: "YouTube", views: 334_600, videos: 71, interactions: 7_682, source: "YouTube Analytics, all time (likes + comments)" },
+      // parcial: só os 30 Reels que a página pública mostrou antes de pedir login
+      { name: "Facebook", views: 16_469, videos: 30, interactions: 86, source: "30 Reels visible publicly (partial)" },
     ],
   },
   {
-    name: "Tell No One", logo: "/images/logos/tell-no-one.png", category: "Study app", handle: "@tellnoonelorena", since: null,
-    platforms: [{ name: "Instagram", views: null }, { name: "TikTok", views: null }, { name: "YouTube", views: null }],
+    name: "Tell No One", logo: "/images/logos/tell-no-one.png", category: "Study app", handle: "@tellnoonelorena", since: "Oct 2026", // 1º vídeo 26/10/2026
+    platforms: [
+      { name: "Instagram", views: 2_292, videos: 5, interactions: 69, source: "sum of 5 Reels (likes + comments)" },
+      { name: "TikTok", views: 1_038, videos: 5, interactions: 74, source: "sum of 5 videos; likes only" },
+      { name: "YouTube", views: 4_004, videos: 4, interactions: 50, source: "sum of 4 Shorts (likes + comments)" },
+    ],
   },
 ];
-const videosPosted: number | null = null; // vídeos publicados nas contas dos apps
 
 // soma só quando todos os valores existem
 const sum = (xs: (number | null | undefined)[]) => (xs.every((x) => typeof x === "number") ? (xs as number[]).reduce((a, b) => a + b, 0) : null);
@@ -43,13 +49,14 @@ const short = (n: number | null) => {
   if (n == null) return null;
   if (n >= 1_000_000) return `${Math.floor(n / 100_000) / 10}M+`;
   if (n >= 1_000) return `${Math.floor(n / 1_000)}K+`;
-  return String(n);
+  return `${n}+`;
 };
+const all = apps.flatMap((a) => a.platforms);
 const appViews = apps.map((a) => sum(a.platforms.map((p) => p.views)));
 const totals = {
   views: short(sum(appViews)),
-  interactions: short(sum(apps.flatMap((a) => a.platforms.map((p) => sum([p.likes, p.comments, p.shares]))))),
-  videos: videosPosted == null ? null : String(videosPosted),
+  interactions: short(sum(all.map((p) => p.interactions))),
+  videos: short(sum(all.map((p) => p.videos))),
 };
 
 // outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
@@ -121,7 +128,7 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
         {[
           { value: totals.views, label: "views across the Pure, LingoPanda and Tell No One accounts" },
           { value: totals.interactions, label: "likes, comments and shares" },
-          { value: totals.videos, label: "videos posted for apps" },
+          { value: totals.videos, label: "videos posted across the app profiles" },
         ].map((s) => (
           <li class="flex flex-col gap-1 bg-wine px-6 py-8">
             <span class={`font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none ${s.value ? "text-rose" : "text-sky"}`}>{pending(s.value)}</span>
@@ -137,7 +144,7 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine">Content made for people who <span class="italic">download apps from the feed</span></h2>
       <ul class="mt-10 grid gap-6 md:grid-cols-3">
         {apps.map((app, i) => {
-          const views = short(appViews[i]);
+          const views = short(appViews[i])?.replace(/\+$/, "") ?? null; // a frase já diz "Over"
           return (
           <li class={`hard-shadow flex flex-col gap-4 rounded-[28px] border-[1.5px] border-wine p-6 ${i % 2 ? "bg-sky" : "bg-rose"}`}>
             <div class="flex items-center gap-3">
