@@ -65,6 +65,11 @@ const totals = {
 type Feature = { tag: string; label: string; views: string; kpis: { value: string; label: string }[]; cover: string | null; logo: string; link: string | null; linkLabel: string };
 const features: Feature[] = [
   {
+    tag: "Philips · TikTok", label: "My most viewed video", views: "1.3M+", cover: "/videos/mais-vistos-philips.jpg", logo: "/images/logos/philips.png",
+    link: "https://www.tiktok.com/@philipsbra/video/7690597744846654740", linkLabel: "Watch on TikTok ↗",
+    kpis: [{ value: "1,214", label: "likes" }, { value: "183", label: "saves" }, { value: "66", label: "shares" }],
+  },
+  {
     tag: "LingoPanda · TikTok", label: "Top video for LingoPanda", views: "52.9K", cover: "/videos/tech-lingopanda.jpg", logo: "/images/logos/marca-panda.png",
     link: "https://www.tiktok.com/@loeespanhol/video/7708876164080684306", linkLabel: "Watch on TikTok ↗",
     // TikTok Studio, atualizado em 27/11/2026
@@ -72,20 +77,17 @@ const features: Feature[] = [
       { value: "5,297", label: "likes" }, { value: "1,096", label: "saves" }, { value: "118", label: "shares" },
       { value: "169", label: "new followers" }, { value: "12.3 s", label: "average watch time" }, { value: "25%", label: "watched to the end" },
     ],
-  },
-  {
-    tag: "Philips · TikTok", label: "My most viewed video", views: "1.3M+", cover: "/videos/mais-vistos-philips.jpg", logo: "/images/logos/philips.png",
-    link: "https://www.tiktok.com/@philipsbra/video/7690597744846654740", linkLabel: "Watch on TikTok ↗",
-    kpis: [{ value: "1,214", label: "likes" }, { value: "183", label: "saves" }, { value: "66", label: "shares" }],
-  },
+  }
 ];
-type Format = { tag: string; title: string; text: string; cover: string | null; logo: string; link: string | null };
+// `video` = vídeo ainda não postado: toca no próprio site (com a capa `cover`), em vez de abrir a rede social
+type Format = { tag: string; title: string; text: string; cover: string | null; logo: string; link: string | null; video?: string };
 const otherFormats: Format[] = [
   { tag: "Tell No One", title: "Reaction + demo", text: "I react to the study app and show it working on screen.", cover: "/videos/tech-tellnoone.jpg", logo: "/images/logos/tell-no-one.png", link: "https://www.instagram.com/reel/De-HElSChCg/" },
+  { tag: "Organic · English", title: "Talking head", text: "Fluent, natural delivery for English-speaking audiences. 4.1K organic views.", cover: "/videos/ingles-grwm.jpg", logo: "", link: "https://www.instagram.com/reel/DbLlIa3OwNe/" },
+  { tag: "Tell No One", title: "Educational content", text: "Study tips with the app built into the lesson.", cover: "/videos/tech-tellnoone-edu.jpg", logo: "/images/logos/tell-no-one.png", link: null, video: "/videos/tech-tellnoone-edu.mp4" },
   { tag: "LingoPanda", title: "App in use", text: "Using the app naturally, in a moment of my day.", cover: "/videos/tech-lingopanda-app.jpg", logo: "/images/logos/marca-panda.png", link: "https://www.instagram.com/reel/DfkvpQHPktT/" },
-  { tag: "Organic · English", title: "GRWM in English", text: "Fluent, natural delivery for English-speaking audiences. 4.1K organic views.", cover: "/videos/ingles-grwm.jpg", logo: "", link: "https://www.instagram.com/reel/DbLlIa3OwNe/" },
   { tag: "LingoPanda · Shorts", title: "App in use", text: "Practicing English with the app while cooking.", cover: "/videos/tech-lingopanda-app-2.jpg", logo: "/images/logos/marca-panda.png", link: "https://youtube.com/shorts/oEB1etiqTxs" },
-  { tag: "Pure", title: "Top video for Pure", text: "11.8K views on Reels.", cover: "/videos/tech-pure.jpg", logo: "/images/logos/pure.png", link: "https://www.instagram.com/reel/Dfx8zJQx1Nh/" },
+  { tag: "Pure", title: "Talking head", text: "Speaking straight to camera for the dating app. 11.8K views on Reels.", cover: "/videos/tech-pure.jpg", logo: "/images/logos/pure.png", link: "https://www.instagram.com/reel/Dfx8zJQx1Nh/" },
 ];
 
 // outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
@@ -146,7 +148,6 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
         <div class="absolute inset-0 overflow-hidden rounded-t-[50%_40%] border-x-[1.5px] border-t-[1.5px] border-wine bg-sky">
           <img src="/images/loren.webp" alt="Loren Martins smiling, resting her chin on her hand" class="h-full w-full object-cover" />
         </div>
-        <span class="absolute bottom-6 -left-4 z-10 -rotate-6 rounded-full border-[1.5px] border-wine bg-offwhite px-3 py-1 text-sm font-bold text-wine shadow-[3px_3px_0_var(--color-wine)]">● REC · 9:16</span>
       </div>
     </section>
 
@@ -240,7 +241,24 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
         <div>
           <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Other formats</p>
           <ul class="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-color:var(--color-wine)_transparent] [scrollbar-width:thin]">
-            {otherFormats.map((o) => (
+            {otherFormats.map((o) => o.video ? (
+              <li class="w-[240px] shrink-0 snap-start sm:w-[280px]">
+                <div data-format-video class="relative aspect-[9/14] overflow-hidden rounded-[24px] border-[1.5px] border-wine bg-rose">
+                  <video src={o.video} poster={o.cover ?? undefined} playsinline preload="none" aria-label={`${o.tag}: ${o.title}`} class="h-full w-full object-cover"></video>
+                  <div data-format-overlay class="pointer-events-none absolute inset-0">
+                    <span aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(to_top,rgb(58_15_24/0.85),rgb(58_15_24/0)_55%)]"></span>
+                    <span class="absolute top-3 left-3 rounded-full bg-wine/85 px-3 py-1 text-xs font-semibold tracking-[0.06em] text-offwhite uppercase">{o.tag}</span>
+                    <span class="absolute inset-x-4 bottom-4 flex flex-col gap-1 text-offwhite">
+                      <span class="font-display text-2xl leading-tight">{o.title}</span>
+                      <span class="text-sm leading-snug text-offwhite/85">{o.text}</span>
+                    </span>
+                  </div>
+                  <button type="button" data-format-play aria-label={`Play: ${o.title}`} class="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-rose text-wine transition-transform hover:scale-110">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="ml-0.5 h-5 w-5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  </button>
+                </div>
+              </li>
+            ) : (
               <li class="w-[240px] shrink-0 snap-start sm:w-[280px]">
                 <a href={o.link ?? undefined} target={o.link ? "_blank" : undefined} rel={o.link ? "noopener noreferrer" : undefined} class="group relative block aspect-[9/14] overflow-hidden rounded-[24px] border-[1.5px] border-wine bg-rose">
                   {o.cover
@@ -294,4 +312,19 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       <p class="mt-10 text-sm text-offwhite/70">Loren Martins · UGC for apps · @bylorenmartins</p>
     </section>
   </main>
+  <script>
+    // vídeo ainda não postado: o play toca no próprio card, esconde o texto por cima e mostra os controles
+    document.querySelectorAll<HTMLElement>("[data-format-video]").forEach((card) => {
+      const video = card.querySelector("video");
+      const btn = card.querySelector<HTMLButtonElement>("[data-format-play]");
+      const overlay = card.querySelector<HTMLElement>("[data-format-overlay]");
+      if (!video || !btn) return;
+      btn.addEventListener("click", () => video.play());
+      video.addEventListener("play", () => {
+        video.controls = true;
+        btn.hidden = true;
+        if (overlay) overlay.hidden = true;
+      });
+    });
+  </script>
 </Layout>
