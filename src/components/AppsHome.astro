@@ -59,27 +59,26 @@ const totals = {
   videos: short(sum(all.map((p) => p.videos))),
 };
 
-// trabalhos selecionados: vídeo + números (só os que vieram dos insights) + link pro post original.
+// trabalhos selecionados: capa do vídeo (como na referência) + números (só os que vieram dos insights) + link pro post original.
 // `link: null` esconde o botão até o link existir; `stats` vazio = sem números (ex.: vídeo orgânico)
-const selectedWork: { label: string; title: string; src?: string; permalink?: string; stats: { value: string; label: string }[]; note?: string; link: string | null; linkLabel: string }[] = [
+const selectedWork: { label: string; title: string; cover: string; stats: { value: string; label: string }[]; note?: string; link: string | null; linkLabel: string }[] = [
   {
-    label: "Philips · TikTok", title: "My most viewed video", src: "/videos/mais-vistos-philips.mp4",
+    label: "Philips · TikTok", title: "My most viewed video", cover: "/videos/mais-vistos-philips.jpg",
     stats: [{ value: "1.3M+", label: "views" }], link: null, linkLabel: "Watch on TikTok ↗",
   },
   {
-    label: "LingoPanda · Reels", title: "Most viewed for LingoPanda", src: "/videos/tech-lingopanda.mp4",
+    label: "LingoPanda · Reels", title: "Most viewed for LingoPanda", cover: "/videos/tech-lingopanda.jpg",
     stats: [{ value: "33K+", label: "views" }], link: "https://www.instagram.com/reel/DgDQEtuRepS/", linkLabel: "Watch on Instagram ↗",
   },
   {
-    label: "Tell No One · React + demo", title: "Reaction + app demo", src: "/videos/tech-tellnoone.mp4",
+    label: "Tell No One · React + demo", title: "Reaction + app demo", cover: "/videos/tech-tellnoone.jpg",
     stats: [], note: "I react to the app and show it working on screen.", link: null, linkLabel: "Watch on Instagram ↗",
   },
   {
-    label: "Organic · English", title: "GRWM in English", src: "/videos/ingles-grwm.mp4",
+    label: "Organic · English", title: "GRWM in English", cover: "/videos/ingles-grwm.jpg",
     stats: [], note: "An organic video, so you can see how I talk to an English-speaking audience.", link: null, linkLabel: "Watch on Instagram ↗",
   },
 ];
-const hasEmbeds = selectedWork.some((w) => w.permalink && !w.src);
 
 // outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
 const otherApps = [
@@ -204,7 +203,7 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
             <li class="flex flex-col gap-4">
               {/* como na referência: a capa do vídeo; com link, clicar abre o post na rede social */}
               <a href={w.link ?? undefined} target={w.link ? "_blank" : undefined} rel={w.link ? "noopener noreferrer" : undefined} aria-label={w.link ? `${w.title}: ${w.linkLabel.replace(" ↗", "")}` : undefined} class="group relative block aspect-[9/16] overflow-hidden rounded-[22px] border-[1.5px] border-wine bg-offwhite shadow-[6px_6px_0_var(--color-wine)]">
-                <img src={w.src?.replace(/\.mp4$/, ".jpg")} alt={`Cover of the ${w.label} video`} loading="lazy" class="h-full w-full object-cover" />
+                <img src={w.cover} alt={`Cover of the ${w.label} video`} loading="lazy" class="h-full w-full object-cover" />
                 <span class="absolute bottom-3 left-3 rounded-full border-[1.5px] border-wine bg-offwhite px-3 py-1 text-[13px] font-semibold text-wine">{w.label}</span>
                 {w.link && (
                   <span aria-hidden="true" class="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-offwhite/90 text-wine transition-transform group-hover:scale-110">
@@ -257,5 +256,4 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       <p class="mt-10 text-sm text-offwhite/70">Loren Martins · UGC for apps · @bylorenmartins</p>
     </section>
   </main>
-  {hasEmbeds && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
 </Layout>
