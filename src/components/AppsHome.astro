@@ -60,11 +60,12 @@ const totals = {
 };
 
 // como na referência: vídeos em destaque (capa + números dos insights + link) e "Other formats" (capas que abrem o post).
-// `link: null` deixa a capa sem clique até o link existir. Números só dos insights do próprio vídeo.
-type Feature = { tag: string; label: string; views: string; kpis: { value: string; label: string }[]; cover: string; link: string | null; linkLabel: string };
+// `cover: null` mostra um espaço com o logo do app até a capa existir (capas saem do vídeo exportado do Canva).
+// Números só dos insights do próprio vídeo.
+type Feature = { tag: string; label: string; views: string; kpis: { value: string; label: string }[]; cover: string | null; logo: string; link: string | null; linkLabel: string };
 const features: Feature[] = [
   {
-    tag: "LingoPanda · TikTok", label: "Top video for LingoPanda", views: "52.9K", cover: "/videos/tiktok-lingopanda-52k.jpg",
+    tag: "LingoPanda · TikTok", label: "Top video for LingoPanda", views: "52.9K", cover: null, logo: "/images/logos/marca-panda.png",
     link: "https://www.tiktok.com/@loeespanhol/video/7708876164080684306", linkLabel: "Watch on TikTok ↗",
     // TikTok Studio, atualizado em 27/11/2026
     kpis: [
@@ -73,15 +74,18 @@ const features: Feature[] = [
     ],
   },
   {
-    tag: "Philips · TikTok", label: "My most viewed video", views: "1.3M+", cover: "/videos/mais-vistos-philips.jpg",
-    link: null, linkLabel: "Watch on TikTok ↗", kpis: [],
+    tag: "Philips · TikTok", label: "My most viewed video", views: "1.3M+", cover: "/videos/mais-vistos-philips.jpg", logo: "/images/logos/philips.png",
+    link: null, linkLabel: "Watch on TikTok ↗",
+    kpis: [{ value: "1,214", label: "likes" }, { value: "183", label: "saves" }, { value: "66", label: "shares" }],
   },
 ];
-type Format = { tag: string; title: string; text: string; cover: string; link: string | null };
+type Format = { tag: string; title: string; text: string; cover: string | null; logo: string; link: string | null };
 const otherFormats: Format[] = [
-  { tag: "Tell No One", title: "Reaction + demo", text: "I react to the app and show it working on screen.", cover: "/videos/tech-tellnoone.jpg", link: null },
-  { tag: "LingoPanda", title: "Comedy POV", text: "A funny everyday scene with the app, 33K+ views on Reels.", cover: "/videos/tech-lingopanda.jpg", link: "https://www.instagram.com/reel/DgDQEtuRepS/" },
-  { tag: "Organic · English", title: "GRWM in English", text: "So you can see how I talk to an English-speaking audience.", cover: "/videos/ingles-grwm.jpg", link: null },
+  { tag: "Tell No One", title: "Reaction + demo", text: "I react to the study app and show it working on screen.", cover: "/videos/tech-tellnoone.jpg", logo: "/images/logos/tell-no-one.png", link: "https://www.instagram.com/reel/De-HElSChCg/" },
+  { tag: "LingoPanda", title: "Comedy POV", text: "A funny everyday scene with the app. 33K+ views on Reels.", cover: "/videos/tech-lingopanda.jpg", logo: "/images/logos/marca-panda.png", link: "https://www.instagram.com/reel/DgDQEtuRepS/" },
+  { tag: "LingoPanda", title: "App in use", text: "Using the app naturally, in a moment of my day.", cover: null, logo: "/images/logos/marca-panda.png", link: "https://www.instagram.com/reel/DfkvpQHPktT/" },
+  { tag: "Pure", title: "Top video for Pure", text: "11.8K views on Reels.", cover: null, logo: "/images/logos/pure.png", link: "https://www.instagram.com/reel/Dfx8zJQx1Nh/" },
+  { tag: "Organic · English", title: "GRWM in English", text: "So you can see how I talk to an English-speaking audience. 4.1K views.", cover: "/videos/ingles-grwm.jpg", logo: "", link: "https://www.instagram.com/reel/DbLlIa3OwNe/" },
 ];
 
 // outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
@@ -208,7 +212,14 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
         {features.map((f) => (
           <article class="hard-shadow grid items-center gap-6 rounded-[32px] border-[1.5px] border-wine bg-offwhite p-5 sm:p-7 md:grid-cols-[300px_1fr] md:gap-12">
             <a href={f.link ?? undefined} target={f.link ? "_blank" : undefined} rel={f.link ? "noopener noreferrer" : undefined} aria-label={f.link ? `${f.label}: ${f.linkLabel.replace(" ↗", "")}` : undefined} class="group relative mx-auto block aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[24px] border-[1.5px] border-wine bg-rose">
-              <img src={f.cover} alt={`Cover of the ${f.tag} video`} loading="lazy" class="h-full w-full object-cover" />
+              {f.cover
+                ? <img src={f.cover} alt={`Cover of the ${f.tag} video`} loading="lazy" class="h-full w-full object-cover" />
+                : <span class="flex h-full w-full items-center justify-center bg-[repeating-linear-gradient(90deg,var(--color-rose)_0_22px,var(--color-offwhite)_22px_44px)]"><img src={f.logo} alt="" class="h-24 w-24 rounded-full border-[1.5px] border-wine bg-offwhite object-cover" /></span>}
+              {f.link && f.cover && (
+                <span aria-hidden="true" class="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-offwhite/90 text-wine transition-transform group-hover:scale-110">
+                  <svg viewBox="0 0 24 24" class="ml-0.5 h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+              )}
               <span class="absolute top-3 left-3 rounded-full bg-wine/85 px-3 py-1 text-[13px] font-semibold text-offwhite">{f.tag}</span>
             </a>
             <div class="flex flex-col gap-5">
@@ -230,7 +241,9 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
             {otherFormats.map((o) => (
               <li class="w-[240px] shrink-0 snap-start sm:w-[280px]">
                 <a href={o.link ?? undefined} target={o.link ? "_blank" : undefined} rel={o.link ? "noopener noreferrer" : undefined} class="group relative block aspect-[9/14] overflow-hidden rounded-[24px] border-[1.5px] border-wine bg-rose">
-                  <img src={o.cover} alt={`Cover of the ${o.tag} video`} loading="lazy" class="h-full w-full object-cover" />
+                  {o.cover
+                    ? <img src={o.cover} alt={`Cover of the ${o.tag} video`} loading="lazy" class="h-full w-full object-cover" />
+                    : <span class="flex h-full w-full items-start justify-center bg-[repeating-linear-gradient(90deg,var(--color-rose)_0_22px,var(--color-offwhite)_22px_44px)] pt-[30%]"><img src={o.logo} alt="" class="h-20 w-20 rounded-full border-[1.5px] border-wine bg-offwhite object-cover" /></span>}
                   <span aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(to_top,rgb(58_15_24/0.85),rgb(58_15_24/0)_55%)]"></span>
                   <span class="absolute top-3 left-3 rounded-full bg-wine/85 px-3 py-1 text-xs font-semibold tracking-[0.06em] text-offwhite uppercase">{o.tag}</span>
                   {o.link && (
