@@ -1,0 +1,297 @@
+---
+// Portfólio em inglês (/en/), focado em UGC para apps. Todos os textos e números ficam aqui em cima.
+// Números com `null` aparecem como "[ to confirm ]" na prévia: preencha com os dados das contas antes de publicar.
+import Layout from '../layouts/Layout.astro';
+import Sparkle from './Sparkle.astro';
+
+const EMAIL = "contatolorenmartins@gmail.com";
+const WHATSAPP = "5534991670558";
+const INSTAGRAM = "https://www.instagram.com/bylorenmartins";
+
+// números de cada conta, por rede (coletados em 26/11/2026 pelos painéis do app e pela extensão do Claude no Chrome).
+// `interactions` = curtidas + comentários + compartilhamentos que deu pra contar (alguns compartilhamentos e comentários
+// não aparecem em público, então é um piso). `null` = ainda não veio: aí o total do app e o geral ficam "[ to confirm ]".
+// Todos os totais arredondam pra baixo e aparecem como "X+", então nunca exageram.
+type Platform = { name: string; views: number | null; videos: number | null; interactions: number | null; source: string };
+type App = { name: string; logo: string; category: string; handle: string; since: string | null; platforms: Platform[] };
+const apps: App[] = [
+  {
+    name: "Pure", logo: "/images/logos/pure.png", category: "Dating app", handle: "@ceulilac", since: "Nov 2026", // 1º vídeo 03/11/2026
+    platforms: [
+      { name: "Instagram", views: 61_071, videos: 23, interactions: 945, source: "sum of 23 Reels (likes + comments)" },
+      { name: "TikTok", views: 5_772, videos: 23, interactions: 356, source: "sum of 23 videos; likes only" },
+    ],
+  },
+  {
+    name: "LingoPanda", logo: "/images/logos/marca-panda.png", category: "Language learning app · Spanish", handle: "@loeespanhol", since: "Sep 2026", // 1º vídeo: YouTube, 30/09/2026
+    platforms: [
+      { name: "Instagram", views: 171_707, videos: 52, interactions: 6_183, source: "sum of 52 Reels (likes + comments)" },
+      { name: "TikTok", views: 237_900, videos: 49, interactions: 13_544, source: "TikTok Analytics, last 365 days (likes + comments + shares)" },
+      { name: "YouTube", views: 334_600, videos: 71, interactions: 7_682, source: "YouTube Analytics, all time (likes + comments)" },
+      // parcial: só os 30 Reels que a página pública mostrou antes de pedir login
+      { name: "Facebook", views: 16_469, videos: 30, interactions: 86, source: "30 Reels visible publicly (partial)" },
+    ],
+  },
+  {
+    name: "Tell No One", logo: "/images/logos/tell-no-one.png", category: "Study app", handle: "@tellnoonelorena", since: "Oct 2026", // 1º vídeo 26/10/2026
+    platforms: [
+      { name: "Instagram", views: 2_292, videos: 5, interactions: 69, source: "sum of 5 Reels (likes + comments)" },
+      { name: "TikTok", views: 1_038, videos: 5, interactions: 74, source: "sum of 5 videos; likes only" },
+      { name: "YouTube", views: 4_004, videos: 4, interactions: 50, source: "sum of 4 Shorts (likes + comments)" },
+    ],
+  },
+];
+
+// soma só quando todos os valores existem
+const sum = (xs: (number | null | undefined)[]) => (xs.every((x) => typeof x === "number") ? (xs as number[]).reduce((a, b) => a + b, 0) : null);
+// 572.500 → "572K+", 1.234.000 → "1.2M+" (arredonda pra baixo, pra nunca exagerar)
+const short = (n: number | null) => {
+  if (n == null) return null;
+  if (n >= 1_000_000) return `${Math.floor(n / 100_000) / 10}M+`;
+  if (n >= 1_000) return `${Math.floor(n / 1_000)}K+`;
+  return `${n}+`;
+};
+const all = apps.flatMap((a) => a.platforms);
+const appViews = apps.map((a) => sum(a.platforms.map((p) => p.views)));
+const totals = {
+  views: short(sum(appViews)),
+  interactions: short(sum(all.map((p) => p.interactions))),
+  videos: short(sum(all.map((p) => p.videos))),
+};
+
+// como na referência: vídeos em destaque (capa + números dos insights + link) e "Other formats" (capas que abrem o post).
+// `cover: null` mostra um espaço com o logo do app até a capa existir (capas saem do vídeo exportado do Canva).
+// Números só dos insights do próprio vídeo.
+type Feature = { tag: string; label: string; views: string; kpis: { value: string; label: string }[]; cover: string | null; logo: string; link: string | null; linkLabel: string };
+const features: Feature[] = [
+  {
+    tag: "LingoPanda · TikTok", label: "Top video for LingoPanda", views: "52.9K", cover: "/videos/tech-lingopanda.jpg", logo: "/images/logos/marca-panda.png",
+    link: "https://www.tiktok.com/@loeespanhol/video/7708876164080684306", linkLabel: "Watch on TikTok ↗",
+    // TikTok Studio, atualizado em 27/11/2026
+    kpis: [
+      { value: "5,297", label: "likes" }, { value: "1,096", label: "saves" }, { value: "118", label: "shares" },
+      { value: "169", label: "new followers" }, { value: "12.3 s", label: "average watch time" }, { value: "25%", label: "watched to the end" },
+    ],
+  },
+  {
+    tag: "Philips · TikTok", label: "My most viewed video", views: "1.3M+", cover: "/videos/mais-vistos-philips.jpg", logo: "/images/logos/philips.png",
+    link: "https://www.tiktok.com/@philipsbra/video/7690597744846654740", linkLabel: "Watch on TikTok ↗",
+    kpis: [{ value: "1,214", label: "likes" }, { value: "183", label: "saves" }, { value: "66", label: "shares" }],
+  },
+];
+type Format = { tag: string; title: string; text: string; cover: string | null; logo: string; link: string | null };
+const otherFormats: Format[] = [
+  { tag: "Tell No One", title: "Reaction + demo", text: "I react to the study app and show it working on screen.", cover: "/videos/tech-tellnoone.jpg", logo: "/images/logos/tell-no-one.png", link: "https://www.instagram.com/reel/De-HElSChCg/" },
+  { tag: "LingoPanda", title: "App in use", text: "Using the app naturally, in a moment of my day.", cover: "/videos/tech-lingopanda-app.jpg", logo: "/images/logos/marca-panda.png", link: "https://www.instagram.com/reel/DfkvpQHPktT/" },
+  { tag: "Organic · English", title: "GRWM in English", text: "Fluent, natural delivery for English-speaking audiences. 4.1K organic views.", cover: "/videos/ingles-grwm.jpg", logo: "", link: "https://www.instagram.com/reel/DbLlIa3OwNe/" },
+  { tag: "LingoPanda · Shorts", title: "App in use", text: "Practicing English with the app while cooking.", cover: "/videos/tech-lingopanda-app-2.jpg", logo: "/images/logos/marca-panda.png", link: "https://youtube.com/shorts/oEB1etiqTxs" },
+  { tag: "Pure", title: "Top video for Pure", text: "11.8K views on Reels.", cover: "/videos/tech-pure.jpg", logo: "/images/logos/pure.png", link: "https://www.instagram.com/reel/Dfx8zJQx1Nh/" },
+];
+
+// outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
+const otherApps = [
+  { name: "PuggyWare", type: "Tech", link: "https://www.instagram.com/reel/DfxF5PJunOF/" },
+  { name: "Zapia AI", type: "AI assistant", link: "https://www.instagram.com/reel/DeO2donxBRW/" },
+  { name: "Disney+", type: "Streaming", link: "https://www.instagram.com/reel/DcCk6BNuaS2/" },
+  { name: "Howzit English", type: "English school", link: "https://www.instagram.com/reel/De-YuJduwNI/" },
+];
+
+const formats = [
+  { tag: "15–30s", title: "Screen walkthrough", text: "I show the app on screen, step by step, solving one real problem." },
+  { tag: "20–45s", title: "Honest review", text: "Talking to camera about how I actually use the app day to day." },
+  { tag: "15–30s", title: "POV & daily routine", text: "The app shows up naturally in a moment of my day." },
+  { tag: "Trends", title: "Humor & trends", text: "Relatable situations and trends adapted to what the app does." },
+  { tag: "3s", title: "Hook variations", text: "Several openings for the same video, ready to A/B test in ads." },
+  { tag: "9:16", title: "Feed-ready", text: "Vertical, captioned and edited for Reels, TikTok and Shorts." },
+];
+
+const pending = (v: string | null) => v ?? "[ to confirm ]";
+---
+
+<Layout title="Loren Martins · UGC creator for apps" description="UGC creator for apps and tech: short videos that show your app being used for real." lang="en">
+  <header class="sticky top-0 z-30 border-b border-wine/15 bg-offwhite/90 backdrop-blur">
+    <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-6 py-3">
+      <a href="#" class="font-display text-xl whitespace-nowrap text-wine italic sm:text-2xl">Loren Martins</a>
+      <nav class="hidden items-center gap-7 text-[15px] font-medium md:flex">
+        <a href="#apps" class="text-wine hover:text-wine-deep">Apps</a>
+        <a href="#work" class="text-wine hover:text-wine-deep">Work</a>
+        <a href="#formats" class="text-wine hover:text-wine-deep">Formats</a>
+        <a href="#contact" class="text-wine hover:text-wine-deep">Contact</a>
+      </nav>
+      <div role="group" aria-label="Language" class="flex rounded-full border-[1.5px] border-wine p-0.5 text-xs font-semibold">
+        <a href="/portfolio" hreflang="pt-BR" aria-label="Português" class="flex min-h-10 min-w-10 items-center justify-center rounded-full px-2 text-wine">PT</a>
+        <a href="/en/" hreflang="en" aria-label="English" aria-current="true" class="flex min-h-10 min-w-10 items-center justify-center rounded-full bg-wine px-2 text-offwhite">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="overflow-x-clip">
+    <!-- HERO -->
+    <section class="mx-auto grid max-w-[1180px] items-center gap-10 px-6 pt-10 pb-14 md:grid-cols-[1.4fr_1fr] md:pt-16">
+      <div class="flex flex-col gap-5">
+        <div class="flex flex-wrap gap-2">
+          <span class="rounded-full bg-rose px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] text-wine uppercase">UGC creator</span>
+          <span class="rounded-full bg-sky px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] text-wine uppercase">Apps & tech</span>
+        </div>
+        <h1 class="font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] text-wine">Loren <span class="italic">Martins</span></h1>
+        <p class="max-w-xl text-xl leading-relaxed">Short videos that show your app being used for real, by a real person. I run app accounts end to end, from the idea to the posted video.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#contact" class="inline-flex min-h-12 items-center justify-center rounded-full bg-wine px-7 font-semibold text-offwhite transition-transform hover:-translate-y-0.5">Let's work together</a>
+          <a href="#apps" class="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-wine px-7 font-semibold text-wine transition-transform hover:-translate-y-0.5">See the apps</a>
+        </div>
+      </div>
+      <div class="relative mx-auto aspect-[4/5] w-full max-w-[340px]">
+        <Sparkle class="sparkle-animate absolute top-6 -left-8 z-10 h-10 w-10 text-wine" style="--sparkle-dur: 2.4s;" />
+        <div aria-hidden="true" class="stripes absolute inset-0 translate-x-3 rounded-t-[50%_40%] border-x-[1.5px] border-t-[1.5px] border-wine" style="--stripe-w: 22px; --stripe-angle: 270deg;"></div>
+        <div class="absolute inset-0 overflow-hidden rounded-t-[50%_40%] border-x-[1.5px] border-t-[1.5px] border-wine bg-sky">
+          <img src="/images/loren.webp" alt="Loren Martins smiling, resting her chin on her hand" class="h-full w-full object-cover" />
+        </div>
+        <span class="absolute bottom-6 -left-4 z-10 -rotate-6 rounded-full border-[1.5px] border-wine bg-offwhite px-3 py-1 text-sm font-bold text-wine shadow-[3px_3px_0_var(--color-wine)]">● REC · 9:16</span>
+      </div>
+    </section>
+
+    <!-- NÚMEROS -->
+    <section class="border-y-[1.5px] border-wine bg-wine text-offwhite">
+      <ul class="mx-auto grid max-w-[1180px] gap-px bg-offwhite/20 sm:grid-cols-3">
+        {[
+          { value: totals.views, label: "views across the Pure, LingoPanda and Tell No One accounts" },
+          { value: totals.interactions, label: "likes, comments and shares" },
+          { value: totals.videos, label: "videos posted across the app profiles" },
+        ].map((s) => (
+          <li class="flex flex-col gap-1 bg-wine px-6 py-8">
+            <span class={`font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none ${s.value ? "text-rose" : "text-sky"}`}>{pending(s.value)}</span>
+            <span class="text-sm leading-snug text-offwhite/85">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- APPS -->
+    <section id="apps" class="mx-auto max-w-[1180px] scroll-mt-20 px-6 py-16">
+      <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Apps I work with</p>
+      <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine">Content made for people who <span class="italic">download apps from the feed</span></h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-3">
+        {apps.map((app, i) => {
+          return (
+          <li class={`hard-shadow flex flex-col gap-4 rounded-[28px] border-[1.5px] border-wine p-6 ${i % 2 ? "bg-sky" : "bg-rose"}`}>
+            <div class="flex items-center gap-3">
+              <img src={app.logo} alt="" width="56" height="56" class="h-14 w-14 rounded-full border-[1.5px] border-wine bg-offwhite object-cover" />
+              <div>
+                <p class="font-display text-2xl leading-tight text-wine">{app.name}</p>
+                <p class="text-sm text-wine-soft">{app.category}</p>
+              </div>
+            </div>
+            <div>
+              <p class="leading-relaxed">Since <strong class="text-wine">{pending(app.since)}</strong></p>
+            </div>
+          </li>
+          );
+        })}
+      </ul>
+
+      <div class="mt-14">
+        <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Other apps & tech brands</p>
+        <ul class="mt-4 flex flex-wrap gap-3">
+          {otherApps.map((a) => (
+            <li>
+              <a href={a.link} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1 rounded-full border-[1.5px] border-wine bg-offwhite px-4 text-sm transition-colors hover:bg-rose">
+                <strong class="text-wine">{a.name}</strong> <span class="text-wine-soft">· {a.type}</span> <span aria-hidden="true" class="text-wine">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- TRABALHOS SELECIONADOS (como na referência) -->
+    <section id="work" class="scroll-mt-20 border-t-[1.5px] border-wine bg-sky px-6 py-16">
+      <div class="mx-auto flex max-w-[1180px] flex-col gap-8">
+        <div>
+          <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Selected work</p>
+          <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine">A few <span class="italic">videos</span></h2>
+        </div>
+
+        {features.map((f) => (
+          <article class="hard-shadow grid items-center gap-6 rounded-[32px] border-[1.5px] border-wine bg-offwhite p-5 sm:p-7 md:grid-cols-[300px_1fr] md:gap-12">
+            <a href={f.link ?? undefined} target={f.link ? "_blank" : undefined} rel={f.link ? "noopener noreferrer" : undefined} aria-label={f.link ? `${f.label}: ${f.linkLabel.replace(" ↗", "")}` : undefined} class="group relative mx-auto block aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[24px] border-[1.5px] border-wine bg-rose">
+              {f.cover
+                ? <img src={f.cover} alt={`Cover of the ${f.tag} video`} loading="lazy" class="h-full w-full object-cover" />
+                : <span class="flex h-full w-full items-center justify-center bg-[repeating-linear-gradient(90deg,var(--color-rose)_0_22px,var(--color-offwhite)_22px_44px)]"><img src={f.logo} alt="" class="h-24 w-24 rounded-full border-[1.5px] border-wine bg-offwhite object-cover" /></span>}
+              {f.link && f.cover && (
+                <span aria-hidden="true" class="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-offwhite/90 text-wine transition-transform group-hover:scale-110">
+                  <svg viewBox="0 0 24 24" class="ml-0.5 h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+              )}
+              <span class="absolute top-3 left-3 rounded-full bg-wine/85 px-3 py-1 text-[13px] font-semibold text-offwhite">{f.tag}</span>
+            </a>
+            <div class="flex flex-col gap-5">
+              <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">{f.label}</p>
+              <p class="font-display text-[clamp(2.75rem,6vw,4.25rem)] leading-none text-wine">{f.views} <span class="italic text-[#C0506A]">views</span></p>
+              {f.kpis.length > 0 && (
+                <ul class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+                  {f.kpis.map((k) => <li><strong class="block font-display text-3xl font-normal text-wine">{k.value}</strong><span class="text-sm text-wine-soft">{k.label}</span></li>)}
+                </ul>
+              )}
+              {f.link && <a href={f.link} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 w-fit items-center rounded-full border-[1.5px] border-wine px-6 font-semibold text-wine transition-colors hover:bg-rose">{f.linkLabel}</a>}
+            </div>
+          </article>
+        ))}
+
+        <div>
+          <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Other formats</p>
+          <ul class="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-color:var(--color-wine)_transparent] [scrollbar-width:thin]">
+            {otherFormats.map((o) => (
+              <li class="w-[240px] shrink-0 snap-start sm:w-[280px]">
+                <a href={o.link ?? undefined} target={o.link ? "_blank" : undefined} rel={o.link ? "noopener noreferrer" : undefined} class="group relative block aspect-[9/14] overflow-hidden rounded-[24px] border-[1.5px] border-wine bg-rose">
+                  {o.cover
+                    ? <img src={o.cover} alt={`Cover of the ${o.tag} video`} loading="lazy" class="h-full w-full object-cover" />
+                    : <span class="flex h-full w-full items-start justify-center bg-[repeating-linear-gradient(90deg,var(--color-rose)_0_22px,var(--color-offwhite)_22px_44px)] pt-[30%]"><img src={o.logo} alt="" class="h-20 w-20 rounded-full border-[1.5px] border-wine bg-offwhite object-cover" /></span>}
+                  <span aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(to_top,rgb(58_15_24/0.85),rgb(58_15_24/0)_55%)]"></span>
+                  <span class="absolute top-3 left-3 rounded-full bg-wine/85 px-3 py-1 text-xs font-semibold tracking-[0.06em] text-offwhite uppercase">{o.tag}</span>
+                  {o.link && (
+                    <span aria-hidden="true" class="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-rose text-wine transition-transform group-hover:scale-110">
+                      <svg viewBox="0 0 24 24" class="ml-0.5 h-5 w-5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                    </span>
+                  )}
+                  <span class="absolute inset-x-4 bottom-4 flex flex-col gap-1 text-offwhite">
+                    <span class="font-display text-2xl leading-tight">{o.title}</span>
+                    <span class="text-sm leading-snug text-offwhite/85">{o.text}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATOS -->
+    <section id="formats" class="stripes scroll-mt-20 border-y-[1.5px] border-wine px-6 py-16">
+      <div class="mx-auto max-w-[1180px] rounded-[36px] border-[1.5px] border-wine bg-offwhite p-6 hard-shadow sm:p-10">
+        <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">What I deliver</p>
+        <h2 class="mt-2 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-wine"><span class="italic">Formats</span></h2>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {formats.map((f, i) => (
+            <li class="flex flex-col gap-2 rounded-[22px] border-[1.5px] border-wine bg-offwhite p-5">
+              <span class={`w-fit rounded-full border-[1.5px] border-wine px-3 py-0.5 text-sm font-bold text-wine ${i % 2 ? "bg-sky" : "bg-rose"}`}>{f.tag}</span>
+              <p class="font-display text-2xl text-wine">{f.title}</p>
+              <p class="leading-relaxed text-wine-soft">{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contact" class="scroll-mt-20 bg-wine px-6 py-16 text-center text-offwhite">
+      <h2 class="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-tight text-rose">Your app in my <span class="italic text-sky">next video?</span></h2>
+      <p class="mx-auto mt-3 max-w-xl text-lg text-offwhite/85">Message me to talk about formats, timelines and rates.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={`mailto:${EMAIL}`} class="rounded-full bg-rose px-6 py-3 font-semibold text-wine">{EMAIL}</a>
+        <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" class="rounded-full border-[1.5px] border-offwhite px-6 py-3 font-semibold">WhatsApp</a>
+        <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" class="rounded-full border-[1.5px] border-offwhite px-6 py-3 font-semibold">Instagram ↗</a>
+      </div>
+      <p class="mt-10 text-sm text-offwhite/70">Loren Martins · UGC for apps · @bylorenmartins</p>
+    </section>
+  </main>
+</Layout>
