@@ -1,5 +1,5 @@
 ---
-// Portfólio em inglês (/en/), focado em UGC para apps. Todos os textos e números ficam aqui em cima.
+// Portfólio de UGC para apps, em inglês (/apps). O portfólio geral em inglês continua em /en/ (Home.astro).
 // Números com `null` aparecem como "[ to confirm ]" na prévia: preencha com os dados das contas antes de publicar.
 import Layout from '../layouts/Layout.astro';
 import Sparkle from './Sparkle.astro';
@@ -122,7 +122,7 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       </nav>
       <div role="group" aria-label="Language" class="flex rounded-full border-[1.5px] border-wine p-0.5 text-xs font-semibold">
         <a href="/portfolio" hreflang="pt-BR" aria-label="Português" class="flex min-h-10 min-w-10 items-center justify-center rounded-full px-2 text-wine">PT</a>
-        <a href="/en/" hreflang="en" aria-label="English" aria-current="true" class="flex min-h-10 min-w-10 items-center justify-center rounded-full bg-wine px-2 text-offwhite">EN</a>
+        <a href="/apps" hreflang="en" aria-label="English" aria-current="true" class="flex min-h-10 min-w-10 items-center justify-center rounded-full bg-wine px-2 text-offwhite">EN</a>
       </div>
     </div>
   </header>
