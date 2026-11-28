@@ -65,7 +65,7 @@ const totals = {
 type Feature = { tag: string; label: string; views: string; kpis: { value: string; label: string }[]; cover: string | null; logo: string; link: string | null; linkLabel: string };
 const features: Feature[] = [
   {
-    tag: "LingoPanda · TikTok", label: "Top video for LingoPanda", views: "52.9K", cover: null, logo: "/images/logos/marca-panda.png",
+    tag: "LingoPanda · TikTok", label: "Top video for LingoPanda", views: "52.9K", cover: "/videos/tech-lingopanda.jpg", logo: "/images/logos/marca-panda.png",
     link: "https://www.tiktok.com/@loeespanhol/video/7708876164080684306", linkLabel: "Watch on TikTok ↗",
     // TikTok Studio, atualizado em 27/11/2026
     kpis: [
@@ -75,14 +75,13 @@ const features: Feature[] = [
   },
   {
     tag: "Philips · TikTok", label: "My most viewed video", views: "1.3M+", cover: "/videos/mais-vistos-philips.jpg", logo: "/images/logos/philips.png",
-    link: null, linkLabel: "Watch on TikTok ↗",
+    link: "https://www.tiktok.com/@philipsbra/video/7690597744846654740", linkLabel: "Watch on TikTok ↗",
     kpis: [{ value: "1,214", label: "likes" }, { value: "183", label: "saves" }, { value: "66", label: "shares" }],
   },
 ];
 type Format = { tag: string; title: string; text: string; cover: string | null; logo: string; link: string | null };
 const otherFormats: Format[] = [
   { tag: "Tell No One", title: "Reaction + demo", text: "I react to the study app and show it working on screen.", cover: "/videos/tech-tellnoone.jpg", logo: "/images/logos/tell-no-one.png", link: "https://www.instagram.com/reel/De-HElSChCg/" },
-  { tag: "LingoPanda", title: "Comedy POV", text: "A funny everyday scene with the app. 33K+ views on Reels.", cover: "/videos/tech-lingopanda.jpg", logo: "/images/logos/marca-panda.png", link: "https://www.instagram.com/reel/DgDQEtuRepS/" },
   { tag: "LingoPanda", title: "App in use", text: "Using the app naturally, in a moment of my day.", cover: null, logo: "/images/logos/marca-panda.png", link: "https://www.instagram.com/reel/DfkvpQHPktT/" },
   { tag: "Pure", title: "Top video for Pure", text: "11.8K views on Reels.", cover: null, logo: "/images/logos/pure.png", link: "https://www.instagram.com/reel/Dfx8zJQx1Nh/" },
   { tag: "Organic · English", title: "GRWM in English", text: "So you can see how I talk to an English-speaking audience. 4.1K views.", cover: "/videos/ingles-grwm.jpg", logo: "", link: "https://www.instagram.com/reel/DbLlIa3OwNe/" },
@@ -90,12 +89,10 @@ const otherFormats: Format[] = [
 
 // outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
 const otherApps = [
-  { name: "PuggyWare", type: "Tech" },
-  { name: "InfinitePay", type: "Payments app" },
-  { name: "Zapia AI", type: "AI assistant" },
-  { name: "Disney+", type: "Streaming" },
-  { name: "Howzit English", type: "English school" },
-  { name: "Tour SJC", type: "Experience app" },
+  { name: "PuggyWare", type: "Tech", link: "https://www.instagram.com/reel/DfxF5PJunOF/" },
+  { name: "Zapia AI", type: "AI assistant", link: "https://www.instagram.com/reel/DeO2donxBRW/" },
+  { name: "Disney+", type: "Streaming", link: "https://www.instagram.com/reel/DcCk6BNuaS2/" },
+  { name: "Howzit English", type: "English school", link: "https://www.instagram.com/reel/De-YuJduwNI/" },
 ];
 
 const formats = [
@@ -195,7 +192,11 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
         <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Other apps & tech brands</p>
         <ul class="mt-4 flex flex-wrap gap-3">
           {otherApps.map((a) => (
-            <li class="rounded-full border-[1.5px] border-wine bg-offwhite px-4 py-2 text-sm"><strong class="text-wine">{a.name}</strong> <span class="text-wine-soft">· {a.type}</span></li>
+            <li>
+              <a href={a.link} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1 rounded-full border-[1.5px] border-wine bg-offwhite px-4 text-sm transition-colors hover:bg-rose">
+                <strong class="text-wine">{a.name}</strong> <span class="text-wine-soft">· {a.type}</span> <span aria-hidden="true" class="text-wine">↗</span>
+              </a>
+            </li>
           ))}
         </ul>
       </div>
