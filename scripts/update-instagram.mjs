@@ -14,9 +14,10 @@ const FILE = process.env.IG_DATA_FILE ?? new URL("../src/data/instagram.json", i
 const API = "https://graph.facebook.com/v23.0";
 const { IG_USER_ID, IG_ACCESS_TOKEN } = process.env;
 
+// sem os segredos ainda (app da Meta não configurado): não faz nada e não acusa erro
 if (!IG_USER_ID || !IG_ACCESS_TOKEN) {
-  console.error("Faltam IG_USER_ID e/ou IG_ACCESS_TOKEN.");
-  process.exit(1);
+  console.log("IG_USER_ID / IG_ACCESS_TOKEN ainda não configurados no GitHub: nada a atualizar.");
+  process.exit(0);
 }
 
 async function get(path, params = {}) {
