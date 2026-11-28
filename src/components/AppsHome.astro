@@ -3,7 +3,6 @@
 // Números com `null` aparecem como "[ to confirm ]" na prévia: preencha com os dados das contas antes de publicar.
 import Layout from '../layouts/Layout.astro';
 import Sparkle from './Sparkle.astro';
-import VideoFrame from './VideoFrame.astro';
 
 const EMAIL = "contatolorenmartins@gmail.com";
 const WHATSAPP = "5534991670558";
@@ -84,12 +83,12 @@ const hasEmbeds = selectedWork.some((w) => w.permalink && !w.src);
 
 // outros apps e marcas de tecnologia com quem já trabalhei (só nome e tipo, sem vídeo)
 const otherApps = [
-  { id: "puggyware", name: "PuggyWare", type: "Tech", videos: ["/videos/tech-puggyware.mp4"] },
-  { id: "infinitepay", name: "InfinitePay", type: "Payments app", videos: ["/videos/tech-infinitepay.mp4", "/videos/tech-infinitepay-2.mp4", "/videos/tech-infinitepay-3.mp4"] },
-  { id: "zapia", name: "Zapia AI", type: "AI assistant", videos: ["/videos/tech-zapia.mp4"] },
-  { id: "disney", name: "Disney+", type: "Streaming", videos: ["/videos/tech-disney-plus.mp4"] },
-  { id: "howzit", name: "Howzit English", type: "English school", videos: ["/videos/tech-howzit.mp4"] },
-  { id: "tour-sjc", name: "Tour SJC", type: "Experience app", videos: ["/videos/tech-tour-sjc.mp4"] },
+  { name: "PuggyWare", type: "Tech" },
+  { name: "InfinitePay", type: "Payments app" },
+  { name: "Zapia AI", type: "AI assistant" },
+  { name: "Disney+", type: "Streaming" },
+  { name: "Howzit English", type: "English school" },
+  { name: "Tour SJC", type: "Experience app" },
 ];
 
 const formats = [
@@ -187,23 +186,11 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
 
       <div class="mt-14">
         <p class="text-sm font-semibold tracking-[0.12em] text-wine-soft uppercase">Other apps & tech brands</p>
-        <p class="mt-1 text-wine-soft">Tap a brand to see the videos.</p>
-        <div role="group" aria-label="Choose a brand" class="mt-4 flex flex-wrap gap-3">
-          {otherApps.map((a, i) => (
-            <button type="button" data-app-tab={a.id} aria-pressed={i === 0 ? "true" : "false"} class="min-h-11 rounded-full border-[1.5px] border-wine bg-offwhite px-4 text-sm text-wine transition-colors hover:bg-rose aria-pressed:bg-wine aria-pressed:text-offwhite">
-              <strong>{a.name}</strong> <span class="opacity-75">· {a.type}</span>
-            </button>
+        <ul class="mt-4 flex flex-wrap gap-3">
+          {otherApps.map((a) => (
+            <li class="rounded-full border-[1.5px] border-wine bg-offwhite px-4 py-2 text-sm"><strong class="text-wine">{a.name}</strong> <span class="text-wine-soft">· {a.type}</span></li>
           ))}
-        </div>
-        {otherApps.map((a, i) => (
-          <div data-app-panel={a.id} hidden={i !== 0} class="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-color:var(--color-wine)_transparent] [scrollbar-width:thin]">
-            {a.videos.map((v) => (
-              <figure class="relative w-[200px] shrink-0 snap-start sm:w-[230px]">
-                <VideoFrame label={a.name} src={v} poster={v.replace(/\.mp4$/, ".jpg")} class="rounded-2xl bg-rose" />
-              </figure>
-            ))}
-          </div>
-        ))}
+        </ul>
       </div>
     </section>
 
@@ -215,9 +202,17 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
         <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {selectedWork.map((w) => (
             <li class="flex flex-col gap-4">
-              <VideoFrame label={w.label} src={w.src} poster={w.src?.replace(/\.mp4$/, ".jpg")} permalink={w.permalink} class="rounded-[22px] bg-offwhite shadow-[6px_6px_0_var(--color-wine)]" />
+              {/* como na referência: a capa do vídeo; com link, clicar abre o post na rede social */}
+              <a href={w.link ?? undefined} target={w.link ? "_blank" : undefined} rel={w.link ? "noopener noreferrer" : undefined} aria-label={w.link ? `${w.title}: ${w.linkLabel.replace(" ↗", "")}` : undefined} class="group relative block aspect-[9/16] overflow-hidden rounded-[22px] border-[1.5px] border-wine bg-offwhite shadow-[6px_6px_0_var(--color-wine)]">
+                <img src={w.src?.replace(/\.mp4$/, ".jpg")} alt={`Cover of the ${w.label} video`} loading="lazy" class="h-full w-full object-cover" />
+                <span class="absolute bottom-3 left-3 rounded-full border-[1.5px] border-wine bg-offwhite px-3 py-1 text-[13px] font-semibold text-wine">{w.label}</span>
+                {w.link && (
+                  <span aria-hidden="true" class="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-offwhite/90 text-wine transition-transform group-hover:scale-110">
+                    <svg viewBox="0 0 24 24" class="ml-0.5 h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                )}
+              </a>
               <div class="flex flex-col gap-2">
-                <p class="text-sm font-semibold tracking-[0.08em] text-wine-soft uppercase">{w.label}</p>
                 <p class="font-display text-2xl leading-tight text-wine">{w.title}</p>
                 {w.stats.length > 0 && (
                   <ul class="flex flex-wrap gap-x-5 gap-y-1">
@@ -262,19 +257,5 @@ const pending = (v: string | null) => v ?? "[ to confirm ]";
       <p class="mt-10 text-sm text-offwhite/70">Loren Martins · UGC for apps · @bylorenmartins</p>
     </section>
   </main>
-  <script>
-    // abas dos outros apps: o botão mostra os vídeos daquela marca e pausa os outros
-    document.querySelectorAll<HTMLButtonElement>("[data-app-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.appTab;
-        document.querySelectorAll<HTMLButtonElement>("[data-app-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        document.querySelectorAll<HTMLElement>("[data-app-panel]").forEach((panel) => {
-          const show = panel.dataset.appPanel === id;
-          panel.hidden = !show;
-          if (!show) panel.querySelectorAll("video").forEach((v) => v.pause());
-        });
-      });
-    });
-  </script>
   {hasEmbeds && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
 </Layout>
