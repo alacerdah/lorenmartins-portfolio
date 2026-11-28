@@ -364,10 +364,10 @@ const linkOr = (url: string) => url || "#contato";
 
 <Layout
   lang={lang}
-  title={t("Loren Martins — Criadora UGC", "Loren Martins — UGC Creator")}
+  title={t("Loren Martins — Criadora UGC", "Loren Martins — Bilingual UGC Creator & Content Strategist")}
   description={t(
     "Criadora de conteúdo UGC bilíngue em moda, experiências, tech, acessórios, beleza, bem-estar, bebidas e pet. São José dos Campos (SP).",
-    "Bilingual UGC creator for fashion, experience, tech, accessories, beauty, wellness, drinks and pet brands. Based in Brazil."
+    "Bilingual UGC creator & content strategist (EN/PT) for fashion, experience, tech, accessories, beauty, wellness, drinks and pet brands. Based in Brazil."
   )}
 >
   <main class="overflow-x-clip">
@@ -415,14 +415,14 @@ const linkOr = (url: string) => url || "#contato";
     <section class="mx-auto grid max-w-[1320px] items-center gap-8 px-6 pt-8 max-md:relative max-md:flex max-md:min-h-[max(740px,calc(100svh-4.5rem-var(--bf-h,0px)))] max-md:flex-col max-md:gap-4 max-md:overflow-hidden max-md:bg-wine max-md:pb-8 md:min-h-[min(calc(100svh-4.5rem-var(--bf-h,0px)),860px)] md:grid-cols-[3fr_2fr]">
       <div class="flex flex-col gap-4 max-md:contents md:pb-8">
         <div data-reveal class="flex flex-wrap gap-2 max-md:relative max-md:z-10">
-          <span class="rounded-full bg-rose px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] uppercase">UGC Creator</span>
-          <span class="rounded-full bg-sky px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] uppercase">Influencer</span>
+          <span class="rounded-full bg-rose px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] uppercase">{t("UGC Creator", "Bilingual UGC Creator & Content Strategist")}</span>
+          <span class="rounded-full bg-sky px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] uppercase">{t("Influencer", "EN/PT")}</span>
         </div>
         <h1 data-reveal style="--reveal-delay: 80ms;" class="font-display text-[clamp(2.5rem,min(5.6vw,11vh),5rem)] leading-[1] text-wine max-md:relative max-md:z-10 max-md:mt-auto max-md:text-offwhite">
           {lang === "en" ? <Fragment>Content that <span class="italic">sells</span> without feeling like an ad.</Fragment> : <Fragment>Conteúdo que <span class="italic">vende</span> sem parecer anúncio.</Fragment>}
         </h1>
         <p data-reveal style="--reveal-delay: 120ms;" class="max-w-xl text-lg leading-snug font-semibold text-wine max-md:relative max-md:z-10 max-md:text-offwhite">
-          {t("Criadora UGC bilíngue, com vídeos que já passaram de 1 milhão de visualizações.", "Bilingual UGC creator, with videos that have passed 1 million views.")}
+          {t("Criadora UGC bilíngue, com vídeos que já passaram de 1 milhão de visualizações.", "Bilingual UGC creator & content strategist, with videos that have passed 1 million views.")}
         </p>
         <p data-reveal style="--reveal-delay: 160ms;" class="max-w-xl leading-relaxed text-wine-soft max-md:hidden">
           {t("Vídeos autênticos de moda, experiências, tech, acessórios, beleza, bem-estar, bebidas e pet, feitos pra prender a atenção e converter.", "Authentic fashion, experience, tech, accessories, beauty, wellness, drinks and pet videos, made to hold attention and convert.")}
