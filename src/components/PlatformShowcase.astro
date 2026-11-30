@@ -85,10 +85,11 @@ const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
             </button>
           ))}
         </div>
-        <!-- conteúdo -->
-        <div class="min-h-[360px] min-w-0 px-7 py-6 sm:px-10 sm:py-8">
+        <!-- conteúdo: as 4 abas ficam empilhadas na mesma célula do grid, então a altura do
+        card é sempre a da aba mais alta — não muda de tamanho ao trocar de aba. -->
+        <div class="grid min-h-[360px] min-w-0 px-7 py-6 sm:px-10 sm:py-8">
           <!-- MEU DIA -->
-          <div data-plat-panel="dia" class="flex flex-col gap-4">
+          <div data-plat-panel="dia" class="col-start-1 row-start-1 flex flex-col gap-4 opacity-100 transition-opacity duration-150">
             <div class="flex flex-col gap-1">
               <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Meu dia</span>
               <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Sua rotina, organizada.</span>
@@ -122,7 +123,7 @@ const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
           </div>
 
           <!-- MARCAS E CAMPANHAS -->
-          <div data-plat-panel="marcas" class="hidden min-w-0 flex-col gap-4">
+          <div data-plat-panel="marcas" class="invisible col-start-1 row-start-1 flex min-w-0 flex-col gap-4 opacity-0 transition-opacity duration-150">
             <div class="flex flex-col gap-1">
               <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Marcas e campanhas</span>
               <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Pipeline de marcas</span>
@@ -148,7 +149,7 @@ const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
           </div>
 
           <!-- PORTFÓLIO -->
-          <div data-plat-panel="portfolio" class="hidden flex-col gap-4">
+          <div data-plat-panel="portfolio" class="invisible col-start-1 row-start-1 flex flex-col gap-4 opacity-0 transition-opacity duration-150">
             <div class="flex flex-col gap-1">
               <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Portfólio</span>
               <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">2 a 3 vídeos por nicho</span>
@@ -173,7 +174,7 @@ const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
           </div>
 
           <!-- ENCONTROS E MATERIAIS -->
-          <div data-plat-panel="encontros" class="hidden flex-col gap-4">
+          <div data-plat-panel="encontros" class="invisible col-start-1 row-start-1 flex flex-col gap-4 opacity-0 transition-opacity duration-150">
             <div class="flex flex-col gap-1">
               <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Encontros e materiais</span>
               <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Tudo da mentoria <i>num</i> lugar</span>
@@ -215,8 +216,10 @@ const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
         });
         wrap.querySelectorAll<HTMLElement>("[data-plat-panel]").forEach((panel) => {
           const show = panel.dataset.platPanel === id;
-          panel.classList.toggle("hidden", !show);
-          panel.classList.toggle("flex", show);
+          panel.classList.toggle("invisible", !show);
+          panel.classList.toggle("opacity-0", !show);
+          panel.classList.toggle("opacity-100", show);
+          panel.setAttribute("aria-hidden", String(!show));
         });
       });
     });
