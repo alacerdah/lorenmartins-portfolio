@@ -216,6 +216,24 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
       </p>
     </section>
 
+    <!-- PLATAFORMA DAS ALUNAS -->
+    <section id="plataforma" class="scroll-mt-20 border-b-[1.5px] border-wine bg-rose/40 py-14 sm:py-20">
+      <div class="mx-auto flex max-w-[1320px] flex-col gap-6 px-6">
+        <div class="flex max-w-2xl flex-col gap-5">
+          <span data-reveal class="flex w-fit items-center gap-1.5 rounded-full border-[1.5px] border-wine bg-sky px-3.5 py-1 text-xs font-semibold tracking-[0.08em] text-wine uppercase shadow-[2px_2px_0_var(--color-wine)]">
+            Bônus exclusivo
+          </span>
+          <h2 data-reveal style="--reveal-delay: 60ms;" class={sectionTitle}>Sua própria <span class={`italic ${marker}`}>plataforma</span></h2>
+          <p data-reveal style="--reveal-delay: 100ms;" class="max-w-xl text-lg leading-relaxed text-wine-soft">
+            Suas tarefas, metas, vídeos e materiais num lugar só. Você sempre sabe o que fazer depois de cada encontro.
+          </p>
+        </div>
+        <div data-reveal style="--reveal-delay: 120ms;" class="min-w-0">
+          <PlatformShowcase />
+        </div>
+      </div>
+    </section>
+
     <!-- O QUE A GENTE CONSTRÓI -->
     <section id="material" class="scroll-mt-20 border-t-[1.5px] border-wine">
       <div aria-hidden="true" class="stripes h-5 border-b-[1.5px] border-wine" style="--stripe-a: var(--color-wine); --stripe-w: 20px;"></div>
@@ -238,24 +256,6 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-
-    <!-- PLATAFORMA DAS ALUNAS -->
-    <section id="plataforma" class="scroll-mt-20 border-b-[1.5px] border-wine bg-rose/40 py-14 sm:py-20">
-      <div class="mx-auto flex max-w-[1320px] flex-col gap-6 px-6">
-        <div class="flex max-w-2xl flex-col gap-5">
-          <span data-reveal class="flex w-fit items-center gap-1.5 rounded-full border-[1.5px] border-wine bg-sky px-3.5 py-1 text-xs font-semibold tracking-[0.08em] text-wine uppercase shadow-[2px_2px_0_var(--color-wine)]">
-            Bônus exclusivo
-          </span>
-          <h2 data-reveal style="--reveal-delay: 60ms;" class={sectionTitle}>Sua própria <span class={`italic ${marker}`}>plataforma</span></h2>
-          <p data-reveal style="--reveal-delay: 100ms;" class="max-w-xl text-lg leading-relaxed text-wine-soft">
-            Durante a mentoria, você tem seu próprio espaço pra acompanhar o progresso: tarefas, marcas e portfólio organizados num lugar só, sempre atualizado com o que a gente combina.
-          </p>
-        </div>
-        <div data-reveal style="--reveal-delay: 120ms;" class="min-w-0">
-          <PlatformShowcase />
-        </div>
       </div>
     </section>
 

@@ -3,7 +3,7 @@
 // da mentoria. As 4 abas espelham as abas reais do sistema (Meu dia, Marcas e campanhas,
 // Portfólio, Encontros e materiais) pra quem visita a página clicar e ver como funciona.
 // O conteúdo de cada aba é estilizado pra combinar com a identidade visual do site: não é
-// um print real do sistema.
+// um print real do sistema. Marcas e vídeos são exemplos genéricos.
 
 const tabs = [
   { id: "dia", label: "Meu dia" },
@@ -12,48 +12,68 @@ const tabs = [
   { id: "encontros", label: "Encontros e materiais" },
 ];
 
-const stats = [
-  { label: "Vídeos no portfólio", value: 4, goal: 8 },
-  { label: "Marcas abordadas no mês", value: 6, goal: 10 },
-];
-
+// MEU DIA: checklist da semana de um lado, combinados do encontro do outro
 const tasks = [
-  { done: true, text: "Definir nicho prioritário" },
-  { done: true, text: "Abordar 3 marcas novas" },
-  { done: false, text: "Gravar roteiro aprovado" },
+  { done: true, text: "Responder o perfil estratégico", tag: "Perfil" },
+  { done: true, text: "Revisar bio e destaques", tag: "Perfil" },
+  { done: false, text: "Gravar os vídeos do portfólio", tag: "Gravação" },
+  { done: false, text: "Fazer as 4 abordagens que faltam", tag: "Marcas" },
 ];
+const tasksDone = tasks.filter((t) => t.done).length;
+const combinados = ["Trazer os vídeos gravados", "Marcar no portfólio os que quer analisar", "Anotar as respostas das marcas"];
 
+// MARCAS: meta do mês em bolinhas, conquistas e funil
+const metaMarcas = { feitas: 6, meta: 10 };
+const conquistas = [
+  { text: "1ª abordagem", done: true },
+  { text: "1ª resposta", done: true },
+  { text: "1ª campanha fechada", done: false },
+];
 const pipeline = [
-  { label: "Abordada", cards: ["Natura", "Quem Disse, Berenice?", "Vivara"] },
-  { label: "Negociando", cards: ["Boticário", "Melissa"] },
-  { label: "Fechada", cards: ["Tang"] },
-  { label: "Em produção", cards: [] },
-  { label: "Entregue e pago", cards: [] },
+  { label: "Abordada", cards: ["Marca de skincare", "App de finanças", "Loja de acessórios"] },
+  { label: "Negociando", cards: ["Marca de café", "Moda praia"] },
+  { label: "Fechada", cards: ["Marca pet"] },
 ];
 
-const nichos = [
+// PORTFÓLIO: os vídeos que a aluna precisa gravar, com referências e checklist antes do roteiro
+const metaVideos = { feitos: 4, meta: 8 };
+const videos = [
   {
-    nome: "Beleza",
-    videos: "2 vídeos",
-    itens: [
-      { titulo: "GRWM", status: "Roteiro" },
-      { titulo: "Review", status: "Gravado" },
+    nicho: "Beleza",
+    titulo: "Rotina de skincare noturna",
+    status: "Roteiro",
+    refs: ["Ref 1", "Ref 2"],
+    checklist: [
+      { text: "Assisti 3 vídeos da marca ou de nicho parecido", done: true },
+      { text: "Criei uma pasta com 3 referências visuais", done: true },
+      { text: "Escolhi o gancho", done: false },
     ],
   },
   {
-    nome: "Lifestyle",
-    videos: "2 vídeos",
-    itens: [
-      { titulo: "Unboxing", status: "Roteiro" },
-      { titulo: "Review", status: "Publicado" },
+    nicho: "Lifestyle",
+    titulo: "Unboxing do kit",
+    status: "Gravado",
+    refs: ["Ref 1", "Ref 2"],
+    checklist: [
+      { text: "Assisti 3 vídeos da marca ou de nicho parecido", done: true },
+      { text: "Criei uma pasta com 3 referências visuais", done: true },
+      { text: "Escolhi o gancho", done: true },
     ],
   },
 ];
 
-const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
+// ENCONTROS: o 01 feito com os materiais, os próximos em breve
+const materiais = ["Material do encontro", "Template de roteiro", "Sua pasta no Drive"];
+const proximos = [
+  { n: "02", selo: "Próximo" },
+  { n: "03", selo: "Depois" },
+  { n: "04", selo: "Depois" },
+];
+
+const check = "m5 12 5 5 9-10";
 ---
 
-<div class="mockup-wrap relative mx-auto w-full min-w-0 max-w-[980px] select-none" data-platform-mockup>
+<div class="mockup-wrap relative mx-auto w-full min-w-0 max-w-[1040px] select-none" data-platform-mockup>
   <!-- NOTEBOOK -->
   <div class="relative min-w-0 -rotate-[0.6deg]">
     <div class="hard-shadow min-w-0 overflow-hidden rounded-[24px] border-[1.5px] border-wine bg-wine-deep p-[12px] pb-0">
@@ -82,38 +102,43 @@ const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
         </div>
         <!-- conteúdo: as 4 abas ficam empilhadas na mesma célula do grid, então a altura do
         card é sempre a da aba mais alta — não muda de tamanho ao trocar de aba. -->
-        <div class="grid min-h-[360px] min-w-0 px-7 py-6 sm:px-10 sm:py-8">
+        <div class="grid min-h-[360px] min-w-0 px-5 py-6 sm:px-10 sm:py-8">
           <!-- MEU DIA -->
-          <div data-plat-panel="dia" class="col-start-1 row-start-1 flex flex-col gap-4 opacity-100 transition-opacity duration-150">
+          <div data-plat-panel="dia" class="col-start-1 row-start-1 flex min-w-0 flex-col gap-4 opacity-100 transition-opacity duration-150">
             <div class="flex flex-col gap-1">
               <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Meu dia</span>
-              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Sua rotina, organizada.</span>
+              <span class="font-display text-2xl text-wine-deep sm:text-3xl">Oi, <i>Ana</i></span>
+              <span class="text-sm text-wine-soft">Aqui fica o que você combinou com a Loren e o que vem a seguir.</span>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              {stats.map((s) => (
-                <div class="rounded-[12px] border border-wine/15 bg-offwhite px-4 py-3">
-                  <span class="text-[10px] leading-tight font-semibold tracking-[0.04em] text-wine-soft uppercase">{s.label}</span>
-                  <div class="font-display text-2xl leading-tight text-wine">
-                    {s.value}<span class="text-sm text-wine-soft">/{s.goal}</span>
+            <div class="grid min-w-0 gap-4 md:grid-cols-[3fr_2fr]">
+              <div class="flex min-w-0 flex-col gap-2.5 rounded-[16px] border border-wine/15 bg-white/70 px-5 py-4">
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="font-display text-xl text-wine-deep">Tarefas da semana</span>
+                  <span class="shrink-0 text-xs text-wine-soft">{tasksDone} de {tasks.length} feitas</span>
+                </div>
+                <div class="h-1.5 overflow-hidden rounded-full bg-wine/10">
+                  <div class="h-full rounded-full bg-wine" style={`width: ${(tasksDone / tasks.length) * 100}%;`}></div>
+                </div>
+                {tasks.map((t) => (
+                  <div class="flex items-center gap-3 rounded-[10px] border border-wine/10 bg-offwhite px-3 py-2.5 text-[13px] text-wine-deep sm:text-[14px]">
+                    <span class={`flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[5px] border ${t.done ? "border-wine bg-wine" : "border-wine/40 bg-white"}`}>
+                      {t.done && <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-offwhite" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d={check} /></svg>}
+                    </span>
+                    <span class={`flex-1 leading-snug ${t.done ? "text-wine-soft line-through" : ""}`}>{t.text}</span>
+                    <span class="shrink-0 rounded-full bg-rose px-2.5 py-0.5 text-[11px] font-semibold text-wine max-sm:hidden">{t.tag}</span>
                   </div>
-                </div>
-              ))}
-            </div>
-            <div class="flex flex-col gap-2.5 rounded-[14px] border border-wine/15 bg-sky/50 px-5 py-4">
-              <div class="flex items-baseline justify-between">
-                <span class="text-xs font-semibold tracking-[0.1em] text-wine uppercase">Minhas tarefas</span>
-                <span class="text-xs text-wine-soft">2 de 3 concluídas</span>
+                ))}
               </div>
-              {tasks.map((t) => (
-                <div class="flex items-center gap-3 text-base text-wine-deep">
-                  <span class={`flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[5px] border ${t.done ? "border-wine bg-wine" : "border-wine/40 bg-offwhite"}`}>
-                    {t.done && (
-                      <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-offwhite" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="m5 12 5 5 9-10" /></svg>
-                    )}
-                  </span>
-                  <span class={t.done ? "text-wine-soft line-through" : ""}>{t.text}</span>
-                </div>
-              ))}
+              <div class="flex flex-col gap-3 rounded-[16px] bg-wine px-5 py-5 text-offwhite">
+                <span class="text-[11px] font-semibold tracking-[0.14em] text-rose uppercase">Combinados do encontro</span>
+                <span class="font-display text-xl leading-tight">Pra levar no <i>próximo</i></span>
+                <ul class="flex flex-col gap-2 text-[14px] leading-snug">
+                  {combinados.map((c) => (
+                    <li class="flex gap-2"><span aria-hidden="true" class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-rose"></span>{c}</li>
+                  ))}
+                </ul>
+                <span class="mt-auto w-fit rounded-full bg-offwhite px-3.5 py-1.5 text-xs font-semibold text-wine">Próximo: Encontro 02</span>
+              </div>
             </div>
           </div>
 
@@ -121,68 +146,126 @@ const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
           <div data-plat-panel="marcas" class="invisible col-start-1 row-start-1 flex min-w-0 flex-col gap-4 opacity-0 transition-opacity duration-150">
             <div class="flex flex-col gap-1">
               <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Marcas e campanhas</span>
-              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Pipeline de marcas</span>
+              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Sua meta do mês</span>
             </div>
-            <div class="flex min-w-0 gap-2.5 overflow-x-auto pb-1">
+            <div class="grid min-w-0 gap-4 md:grid-cols-[3fr_2fr]">
+              <div class="flex flex-col gap-3 rounded-[16px] border-[1.5px] border-wine bg-rose/60 px-5 py-4 shadow-[3px_3px_0_var(--color-wine)]">
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="font-display text-[34px] leading-none text-wine">{metaMarcas.feitas}<span class="text-lg text-wine-soft"> de {metaMarcas.meta}</span></span>
+                  <span class="text-right text-xs font-semibold text-wine">marcas abordadas</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5" aria-label={`${metaMarcas.feitas} de ${metaMarcas.meta} marcas abordadas`}>
+                  {Array.from({ length: metaMarcas.meta }, (_, i) => (
+                    <span class={`flex h-6 w-6 items-center justify-center rounded-full border-[1.5px] border-wine ${i < metaMarcas.feitas ? "bg-wine" : "bg-offwhite"}`}>
+                      {i < metaMarcas.feitas && <svg viewBox="0 0 24 24" class="h-3 w-3 text-offwhite" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d={check} /></svg>}
+                    </span>
+                  ))}
+                </div>
+                <span class="text-sm font-semibold text-wine-deep">Faltam {metaMarcas.meta - metaMarcas.feitas} pra bater a meta ✨</span>
+              </div>
+              <div class="flex flex-col gap-2 rounded-[16px] border border-wine/15 bg-white/70 px-5 py-4">
+                <span class="text-xs font-semibold tracking-[0.1em] text-wine uppercase">Conquistas</span>
+                {conquistas.map((c) => (
+                  <span class={`flex items-center gap-2 rounded-full border-[1.5px] px-3 py-1.5 text-[13px] font-semibold ${c.done ? "border-wine bg-sky text-wine" : "border-dashed border-wine/30 text-wine-soft/60"}`}>
+                    {c.done ? (
+                      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d={check} /></svg>
+                    ) : (
+                      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" /></svg>
+                    )}
+                    {c.text}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="flex min-w-0 gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible">
               {pipeline.map((col) => (
-                <div class="flex w-[150px] shrink-0 flex-col gap-2 rounded-[12px] border border-wine/15 bg-sky/30 p-2.5">
+                <div class="flex w-[170px] shrink-0 flex-col gap-1.5 rounded-[12px] border border-wine/15 bg-sky/30 p-2.5 sm:w-auto">
                   <div class="flex items-baseline justify-between">
                     <span class="text-[10px] leading-tight font-semibold tracking-[0.04em] text-wine uppercase">{col.label}</span>
                     <span class="shrink-0 text-[11px] text-wine-soft">{col.cards.length}</span>
                   </div>
-                  {col.cards.length > 0 ? (
-                    col.cards.map((c) => (
-                      <div class="rounded-[9px] border border-wine/15 bg-offwhite px-2.5 py-2 text-[12px] leading-tight text-wine-deep">{c}</div>
-                    ))
-                  ) : (
-                    <div class="rounded-[9px] border border-dashed border-wine/20 px-2.5 py-2 text-center text-[11px] text-wine-soft/60">—</div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <button type="button" class="self-start rounded-full border-[1.5px] border-wine px-4 py-1.5 text-[13px] font-semibold text-wine">+ Registrar abordagem</button>
-          </div>
-
-          <!-- PORTFÓLIO -->
-          <div data-plat-panel="portfolio" class="invisible col-start-1 row-start-1 flex flex-col gap-4 opacity-0 transition-opacity duration-150">
-            <div class="flex flex-col gap-1">
-              <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Portfólio</span>
-              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">2 vídeos por nicho</span>
-            </div>
-            <div class="flex min-w-0 gap-3 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible">
-              {nichos.map((n) => (
-                <div class="flex w-[200px] shrink-0 flex-col gap-2.5 rounded-[14px] border border-wine/15 bg-offwhite px-4 py-3.5 sm:w-auto">
-                  <div class="flex items-baseline justify-between">
-                    <span class="font-display text-lg text-wine-deep">{n.nome}</span>
-                    <span class="text-[11px] text-wine-soft">{n.videos}</span>
-                  </div>
-                  {n.itens.map((item) => (
-                    <div class="flex items-center gap-2 rounded-[9px] bg-sky/40 px-3 py-2 text-[13px] text-wine-deep">
-                      <span class="h-[7px] w-[7px] shrink-0 rounded-full bg-rose"></span>
-                      <span class="flex-1">{item.titulo}</span>
-                      <span class="shrink-0 rounded-full border border-wine/30 px-2 py-0.5 text-[10px] text-wine-soft">{item.status}</span>
-                    </div>
+                  {col.cards.map((c) => (
+                    <div class="rounded-[9px] border border-wine/15 bg-offwhite px-2.5 py-1.5 text-[12px] leading-tight text-wine-deep">{c}</div>
                   ))}
                 </div>
               ))}
             </div>
           </div>
 
+          <!-- PORTFÓLIO -->
+          <div data-plat-panel="portfolio" class="invisible col-start-1 row-start-1 flex min-w-0 flex-col gap-4 opacity-0 transition-opacity duration-150">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Portfólio</span>
+                <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Os vídeos que você vai gravar</span>
+                <span class="text-sm text-wine-soft">Com referências pra assistir e um checklist antes de escrever o roteiro.</span>
+              </div>
+              <div class="flex w-full flex-col gap-1.5 sm:w-[190px]">
+                <span class="text-xs font-semibold text-wine">{metaVideos.feitos} de {metaVideos.meta} vídeos</span>
+                <div class="h-2 overflow-hidden rounded-full bg-wine/10">
+                  <div class="h-full rounded-full bg-wine" style={`width: ${(metaVideos.feitos / metaVideos.meta) * 100}%;`}></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex min-w-0 gap-3 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible">
+              {videos.map((v) => {
+                const feitos = v.checklist.filter((c) => c.done).length;
+                return (
+                  <div class="flex w-[260px] shrink-0 flex-col gap-2.5 rounded-[16px] border border-wine/15 bg-white/70 px-4 py-3.5 sm:w-auto">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex flex-col">
+                        <span class="text-[10px] font-semibold tracking-[0.1em] text-wine-soft uppercase">{v.nicho}</span>
+                        <span class="font-display text-lg leading-tight text-wine-deep">{v.titulo}</span>
+                      </div>
+                      <span class="shrink-0 rounded-full border border-wine/30 px-2 py-0.5 text-[11px] text-wine-soft">{v.status}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[12px] text-wine-soft">
+                      Pra assistir:
+                      {v.refs.map((r) => <span class="rounded-full bg-sky px-2.5 py-0.5 font-semibold text-wine underline underline-offset-2">{r} ↗</span>)}
+                    </div>
+                    <span class="text-[12px] font-semibold text-wine-deep">Antes de escrever o roteiro ({feitos}/{v.checklist.length})</span>
+                    {v.checklist.map((c) => (
+                      <div class="flex items-start gap-2.5 rounded-[9px] bg-offwhite px-2.5 py-2 text-[12px] leading-snug text-wine-deep">
+                        <span class={`mt-px flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-[4px] border ${c.done ? "border-wine bg-wine" : "border-wine/40 bg-white"}`}>
+                          {c.done && <svg viewBox="0 0 24 24" class="h-3 w-3 text-offwhite" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d={check} /></svg>}
+                        </span>
+                        {c.text}
+                      </div>
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           <!-- ENCONTROS E MATERIAIS -->
-          <div data-plat-panel="encontros" class="invisible col-start-1 row-start-1 flex flex-col gap-4 opacity-0 transition-opacity duration-150">
+          <div data-plat-panel="encontros" class="invisible col-start-1 row-start-1 flex min-w-0 flex-col gap-4 opacity-0 transition-opacity duration-150">
             <div class="flex flex-col gap-1">
               <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Encontros e materiais</span>
-              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Tudo da mentoria <i>num</i> lugar</span>
+              <span class="font-display text-2xl text-wine-deep sm:text-3xl">Tudo da mentoria em <i>um</i> lugar</span>
             </div>
-            <div class="flex flex-col gap-2.5 rounded-[14px] border border-wine/15 bg-offwhite px-5 py-4">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold tracking-[0.1em] text-wine uppercase">Encontro 01</span>
-                <span class="rounded-full bg-sky px-2.5 py-1 text-xs font-semibold text-wine">Feito</span>
+            <div class="flex min-w-0 gap-3 overflow-x-auto pb-1 sm:grid sm:grid-cols-[1.5fr_1fr_1fr_1fr] sm:overflow-visible">
+              <div class="flex w-[240px] shrink-0 flex-col gap-2.5 rounded-[16px] border border-wine/15 bg-white px-4 py-4 sm:w-auto">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold tracking-[0.1em] text-wine uppercase">Encontro 01</span>
+                  <span class="rounded-full bg-sky px-2.5 py-0.5 text-xs font-semibold text-wine">Feito</span>
+                </div>
+                <span class="font-display text-lg leading-tight text-wine-deep">Base, perfil e portfólio</span>
+                {materiais.map((m) => (
+                  <div class="flex items-center justify-between gap-2 rounded-[10px] border border-wine/15 px-3 py-2 text-[13px] text-wine-deep">
+                    <span>{m}</span>
+                    <span class="shrink-0 rounded-full bg-sky/70 px-2.5 py-0.5 text-[11px] font-semibold text-wine">Abrir</span>
+                  </div>
+                ))}
               </div>
-              {materiais.map((m) => (
-                <div class="flex items-center justify-between gap-2 border-t border-wine/10 pt-3 text-base text-wine-deep">
-                  <span>{m}</span>
-                  <span class="shrink-0 rounded-full bg-sky/70 px-2.5 py-1 text-xs font-semibold text-wine">Abrir</span>
+              {proximos.map((p) => (
+                <div class="flex w-[170px] shrink-0 flex-col gap-2.5 rounded-[16px] border border-dashed border-wine/25 px-4 py-4 sm:w-auto">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-semibold tracking-[0.08em] whitespace-nowrap text-wine/60 uppercase">Encontro {p.n}</span>
+                    <span class={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${p.selo === "Próximo" ? "bg-rose text-wine" : "bg-wine/10 text-wine-soft"}`}>{p.selo}</span>
+                  </div>
+                  <span class="font-display text-lg leading-tight text-wine-soft/70">Em breve</span>
+                  <span class="text-[12px] leading-snug text-wine-soft/70">Os materiais aparecem aqui depois do encontro.</span>
                 </div>
               ))}
             </div>
