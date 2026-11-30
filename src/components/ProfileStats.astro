@@ -32,67 +32,28 @@ const DATA = {
 const followers = ig.followers;
 const m = ig.last30Days;
 
-// últimos 30 dias
-const stats: { value: string; label: string; sub?: string[] }[] = [
-  {
-    value: short(m.views),
-    label: t("views", "views"),
-    sub: m.viewsNonFollowersPct == null ? undefined : [
-      t(`${fmt(m.viewsNonFollowersPct)}% de não seguidores`, `${fmt(m.viewsNonFollowersPct)}% from non-followers`),
-      t(`${fmt(100 - m.viewsNonFollowersPct)}% de seguidores`, `${fmt(100 - m.viewsNonFollowersPct)}% from followers`),
-    ],
-  },
-  { value: short(m.reach), label: t("contas alcançadas", "accounts reached") },
-  { value: short(m.interactions), label: t("interações", "interactions") },
-  { value: `${m.reelsEngagementPct.toLocaleString(locale, { maximumFractionDigits: 2 })}%`, label: t("taxa de engajamento nos Reels", "Reels engagement rate") },
-];
 
-// cores validadas pra daltonismo (paleta da marca um pouco mais forte); todo valor aparece escrito
-const C = { wine: "#9B2C44", sky: "#3F86CF", rose: "#E58FA3" };
-const W = C.wine, P = "#F0B8C4"; // vinho e rosa alternados, como na referência; cada fatia tem o nome escrito do lado
+// público (app do Instagram > Painel > Público)
 const a = ig.audience;
-const gender = [
-  { label: t("Homens", "Men"), value: a.menPct, color: P },
-  { label: t("Mulheres", "Women"), value: a.womenPct, color: W },
-];
-// faixa etária em pizza com todas as faixas (como na referência). Fatias abaixo de 1% ficam sem rótulo.
-// A ordem das fatias deixa as faixas pequenas juntas do lado esquerdo, onde os rótulos têm espaço
-const ageOrder = ["25-34", "35-44", "45-54", "55-64", "65+", "13-17", "18-24"];
 const ages = a.ages as Record<string, number>;
-const ageParts = ageOrder.filter((k) => ages[k] != null).map((k, i) => ({ label: k.replace("-", "–"), value: ages[k], color: i % 2 ? P : W }));
-const cities = a.cities.map((c) => ({ label: c.name, value: c.pct }));
-// região em pizza como na referência: a fatia de cada cidade é a parte dela entre as 5 principais cidades
-const topCitiesTotal = cities.reduce((sum, c) => sum + c.value, 0);
-const regionParts = cities.map((c, i) => ({ label: c.label === "São José dos Campos" ? "São José" : c.label, value: Math.round((c.value / topCitiesTotal) * 1000) / 10, color: i % 2 ? P : W }));
-const countryName = new Intl.DisplayNames([locale], { type: "region" });
-const countries = a.countries.map((c) => ({ label: countryName.of(c.code) ?? c.code, value: c.pct }));
+const ageBars = Object.entries(ages).filter(([, v]) => v >= 1).sort((x, y) => y[1] - x[1]).map(([k, v]) => ({ label: k.replace("-", "–"), value: v }));
+const maxAge = Math.max(...ageBars.map((x) => x.value));
+const age25to44 = Math.round(((ages["25-34"] ?? 0) + (ages["35-44"] ?? 0)) * 10) / 10;
 const brazil = a.countries.find((c) => c.code === "BR");
-
-// pizza com rótulo fora de cada fatia (como na referência). Ângulos em graus, sentido horário a partir do topo;
-// `start` gira a pizza pra deixar as fatias pequenas onde os rótulos têm espaço
-type Part = { label: string; value: number; color: string };
-const PIE = { w: 480, h: 290, cx: 240, cy: 145, r: 100, inner: 58, labelR: 126 };
-const pt = (deg: number, r: number) => {
-  const a = ((deg - 90) * Math.PI) / 180;
-  return [PIE.cx + r * Math.cos(a), PIE.cy + r * Math.sin(a)];
-};
-const pie = (parts: Part[], start: number) => {
-  let acc = start;
-  return parts.map((p) => {
-    const a0 = acc, a1 = acc + (p.value / 100) * 360;
-    acc = a1;
-    const gap = 0.8; // folga entre fatias
-    const [x0, y0] = pt(a0 + gap, PIE.r), [x1, y1] = pt(a1 - gap, PIE.r);
-    const [x2, y2] = pt(a1 - gap, PIE.inner), [x3, y3] = pt(a0 + gap, PIE.inner);
-    const big = a1 - a0 > 180 ? 1 : 0;
-    const d = `M${x0} ${y0}A${PIE.r} ${PIE.r} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${PIE.inner} ${PIE.inner} 0 ${big} 0 ${x3} ${y3}Z`;
-    const mid = (a0 + a1) / 2;
-    const [lx, ly] = pt(mid, PIE.labelR);
-    const side = Math.sin((mid * Math.PI) / 180);
-    const anchor = side > 0.25 ? "start" : side < -0.25 ? "end" : "middle";
-    return { ...p, d, lx, ly, anchor };
-  });
-};
+const shortCity = (n: string) => ({ "São Paulo": "SP", "São José dos Campos": "SJC", "Rio de Janeiro": "RJ", "Belo Horizonte": "BH" } as Record<string, string>)[n] ?? n;
+const topCities = a.cities.map((c) => `${shortCity(c.name)} ${fmt(c.pct)}%`).join(" · ");
+const audienceLines = [
+  t(`${fmt(a.womenPct)}% mulheres`, `${fmt(a.womenPct)}% women`),
+  ...(brazil ? [t(`${fmt(brazil.pct)}% no Brasil`, `${fmt(brazil.pct)}% in Brazil`)] : []),
+  t(`${fmt(age25to44)}% entre 25 e 44 anos`, `${fmt(age25to44)}% aged 25 to 44`),
+];
+// números grandes, como na referência: cada um numa caixa com a rede em cima
+const bigStats = [
+  { tag: "Instagram", value: fmt(followers), label: t("Seguidores", "Followers") },
+  { tag: "Instagram", value: short(m.views), label: t("Visualizações mensais", "Monthly views") },
+  { tag: "Instagram", value: short(m.interactions), label: t("Interações", "Interactions") },
+];
+const engagement = `${m.reelsEngagementPct.toLocaleString(locale, { maximumFractionDigits: 2 })}%`;
 
 const handle = "@bylorenmartins";
 const networks = [
@@ -119,49 +80,48 @@ const card = "rounded-[28px] border-[1.5px] border-wine bg-offwhite p-5 sm:p-7";
             <p class="flex items-center gap-2 font-semibold text-wine"><Sparkle class="h-4 w-4" /> Instagram</p>
             <a href={instagram} target="_blank" rel="noopener noreferrer" class="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-tight text-wine italic">{handle}</a>
           </div>
-          <div class="text-right">
-            <p class="text-xs font-semibold tracking-[0.12em] text-wine-soft uppercase">{t("Seguidores", "Followers")}</p>
-            <p class="font-display text-4xl leading-none text-wine">{fmt(followers)}</p>
-          </div>
         </div>
 
-        <div>
-          <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s, i) => (
-              <li class={`flex flex-col gap-1 rounded-2xl border-[1.5px] border-wine px-4 py-3 ${i % 2 === 0 ? "bg-rose" : "bg-sky"}`}>
-                <span class="font-display text-[24px] leading-none whitespace-nowrap text-wine sm:text-[28px]">{s.value}</span>
-                <span class="text-sm leading-snug">{s.label}</span>
-                {s.sub && <span class="text-xs leading-snug text-wine-soft">{s.sub.map((x) => <span class="block">{x}</span>)}</span>}
-              </li>
-            ))}
-          </ul>
-          <p class="mt-2 text-xs text-wine-soft">{t(`Insights do Instagram · últimos 30 dias · dados de ${DATA.pt}`, `Instagram Insights · last 30 days · data from ${DATA.en}`)}</p>
-        </div>
-
-        <!-- gênero, faixa etária e região: pizzas do mesmo tamanho, rótulo em volta e título embaixo -->
-        <div class="grid gap-8 border-t-[1.5px] border-wine/15 pt-6 sm:grid-cols-3 sm:gap-4">
-          {[
-            { title: t("Faixa etária", "Age range"), slices: pie(ageParts, 339), note: "" },
-            { title: t("Gênero", "Gender"), slices: pie(gender, 333), note: "" },
-            { title: t("Região", "Location"), slices: pie(regionParts, 294.6), note: brazil ? `${fmt(brazil.pct)}% ${t("no Brasil", "in Brazil")}` : "" },
-          ].map((d) => (
-            <figure class="flex flex-col items-center text-center">
-              <svg viewBox={`0 0 ${PIE.w} ${PIE.h}`} class="w-full max-w-[340px] overflow-visible" role="img" aria-label={`${d.title}: ${d.slices.map((p) => `${p.label} ${fmt(p.value)}%`).join(", ")}`}>
-                {d.slices.map((p) => <path d={p.d} fill={p.color}><title>{p.label}: {fmt(p.value)}%</title></path>)}
-                {d.slices.filter((p) => p.value >= 1).map((p) => (
-                  p.value < 6 && p.label.length <= 6
-                    ? <text x={p.lx} y={p.ly + 8} text-anchor={p.anchor} class="fill-wine" style="font-size:25px;font-weight:700;font-style:italic">{p.label} {fmt(p.value)}%</text>
-                    : <text x={p.lx} y={p.ly - 4} text-anchor={p.anchor} class="fill-wine" style="font-size:25px;font-weight:700;font-style:italic">
-                        <tspan x={p.lx}>{p.label}</tspan>
-                        <tspan x={p.lx} dy="27">{fmt(p.value)}%</tspan>
-                      </text>
-                ))}
-              </svg>
-              <figcaption class="mt-1 font-display text-2xl text-wine">{d.title}</figcaption>
-              {d.note && <p class="text-sm text-wine-soft italic">{d.note}</p>}
-            </figure>
+        <!-- números grandes -->
+        <ul class="grid gap-x-4 gap-y-8 pt-4 sm:grid-cols-3">
+          {bigStats.map((st) => (
+            <li class="relative flex flex-col items-center gap-1 rounded-2xl border-[1.5px] border-wine bg-white/60 px-4 pt-8 pb-5 text-center">
+              <span class="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full border-[1.5px] border-wine bg-rose px-5 py-1 text-sm font-semibold text-wine">{st.tag}</span>
+              <span class="font-display text-[clamp(2.75rem,10vw,3.5rem)] leading-none whitespace-nowrap text-wine sm:text-[clamp(2rem,3.4vw,3.25rem)]">{st.value}</span>
+              <span class="text-lg text-wine-deep">{st.label}</span>
+            </li>
           ))}
+        </ul>
+        <p class="flex items-center justify-center gap-3 rounded-full border-[1.5px] border-wine bg-sky px-5 py-3 text-center text-[17px] text-wine-deep">
+          <Sparkle class="h-5 w-5 shrink-0 text-wine" />
+          <span><strong class="text-wine">{engagement}</strong> {t("de engajamento médio por reel", "average engagement per reel")}</span>
+          <Sparkle class="h-5 w-5 shrink-0 text-wine" />
+        </p>
+
+        <!-- público -->
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="flex flex-col gap-2 rounded-2xl border-[1.5px] border-wine bg-rose p-5 shadow-[5px_5px_0_var(--color-wine)]">
+            <p class="font-display text-3xl leading-none text-wine italic">{t("Quem me assiste", "Who watches me")}</p>
+            <p class="text-wine-deep">{t("um público feminino, adulto e brasileiro", "a female, adult, Brazilian audience")}</p>
+            <ul class="mt-1 flex flex-col gap-1">
+              {audienceLines.map((l) => <li class="flex items-center gap-2"><Sparkle class="h-3.5 w-3.5 shrink-0 text-wine" />{l}</li>)}
+            </ul>
+          </div>
+          <figure class="flex flex-col gap-2 rounded-2xl border-[1.5px] border-wine bg-white/70 p-5 shadow-[5px_5px_0_var(--color-wine)]">
+            <figcaption class="text-sm font-bold tracking-[0.08em] text-wine uppercase">{t("Faixa etária", "Age range")}</figcaption>
+            <ul class="flex flex-col gap-2">
+              {ageBars.map((x, i) => (
+                <li class="grid grid-cols-[3rem_minmax(0,1fr)_3.25rem] items-center gap-2 text-sm">
+                  <span class="text-wine-soft">{x.label}</span>
+                  <span class="h-3 overflow-hidden rounded-full border border-wine/40 bg-offwhite"><span class={`block h-full rounded-full ${i < 2 ? "bg-[#E58FA3]" : "bg-sky"}`} style={`width:${(x.value / maxAge) * 100}%`}></span></span>
+                  <span class={`text-right ${i < 2 ? "font-bold text-wine" : ""}`}>{fmt(x.value)}%</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-1 text-center text-xs text-wine-soft">{t("Top cidades", "Top cities")}: {topCities}</p>
+          </figure>
         </div>
+        <p class="-mt-2 text-xs text-wine-soft">{t(`Insights do Instagram · últimos 30 dias · dados de ${DATA.pt}`, `Instagram Insights · last 30 days · data from ${DATA.en}`)}</p>
 
         <a href={instagram} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-wine px-6 font-semibold text-offwhite transition-transform hover:-translate-y-0.5">
           {t("Seguir no Instagram", "Follow on Instagram")}
