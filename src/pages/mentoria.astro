@@ -18,6 +18,8 @@ const cta = LISTA_DE_ESPERA
 
 // seção "O que a gente constrói juntas": escondida por enquanto. Pra mostrar de novo, troque pra true.
 const MOSTRAR_MATERIAL = false;
+// seção "Sua própria plataforma": escondida por enquanto. Pra mostrar de novo, troque pra true.
+const MOSTRAR_PLATAFORMA = false;
 
 const navLinks = [
   ...(MOSTRAR_MATERIAL ? [{ href: "#material", label: "Material" }] : []),
@@ -220,6 +222,7 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
     </section>
 
     <!-- PLATAFORMA DAS ALUNAS -->
+    {MOSTRAR_PLATAFORMA && (
     <section id="plataforma" class="scroll-mt-20 border-b-[1.5px] border-wine bg-rose/40 py-14 sm:py-20">
       <div class="mx-auto flex max-w-[1320px] flex-col gap-6 px-6">
         <div class="flex max-w-2xl flex-col gap-5">
@@ -236,6 +239,7 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
         </div>
       </div>
     </section>
+    )}
 
     <!-- O QUE A GENTE CONSTRÓI -->
     {MOSTRAR_MATERIAL && (
@@ -265,7 +269,7 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
     )}
 
     <!-- PRINTS DE FEEDBACK -->
-    <section class="border-b-[1.5px] border-wine bg-rose py-14 sm:py-20">
+    <section class:list={["border-b-[1.5px] border-wine bg-rose py-14 sm:py-20", !MOSTRAR_PLATAFORMA && "border-t-[1.5px]"]}>
       <div class="mx-auto max-w-[1320px] px-6">
         <h2 data-reveal class={sectionTitle}>Resultados <span class="italic">das alunas</span></h2>
       </div>
