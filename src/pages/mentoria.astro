@@ -3,24 +3,21 @@ import Layout from '../layouts/Layout.astro';
 import OvalPortrait from '../components/OvalPortrait.astro';
 import Photo from '../components/Photo.astro';
 import Sparkle from '../components/Sparkle.astro';
+import PlatformShowcase from '../components/PlatformShowcase.astro';
 
-// ===== configuração da oferta: preço e link de WhatsApp ficam só aqui =====
-const PRECO_MENTORIA = "R$897";
+// ===== configuração da oferta: link de WhatsApp fica só aqui =====
 const WHATSAPP_URL = "https://wa.me/5534991670558?text=Oi%20Loren%2C%20vi%20sua%20p%C3%A1gina%20e%20quero%20saber%20mais%20sobre%20a%20mentoria";
 const INSTAGRAM_URL = "https://www.instagram.com/bylorenmartins";
 
-// lista de espera: com true, o preço some e os botões levam pro formulário da lista;
-// cada inscrição chega no e-mail da chave do Web3Forms (a mesma do portfólio). Com false, volta o preço e o WhatsApp.
+// lista de espera: a seção de Investimento (que tinha o formulário da lista de espera) foi removida.
+// deixar LISTA_DE_ESPERA sempre false até recriar esse formulário em algum lugar da página.
 const LISTA_DE_ESPERA = false;
-const WEB3FORMS_KEY = "3b64e019-f7bd-4370-a0eb-69ccf1a98da6";
 const cta = LISTA_DE_ESPERA
   ? { href: "#lista-de-espera", label: "Entrar na lista de espera", target: undefined, rel: undefined }
   : { href: WHATSAPP_URL, label: "Quero minha vaga", target: "_blank", rel: "noopener noreferrer" };
 
 const navLinks = [
-  { href: "#como-funciona", label: "O formato" },
   { href: "#material", label: "Material" },
-  { href: "#investimento", label: "Investimento" },
   { href: "#perguntas", label: "Perguntas" },
 ];
 
@@ -32,23 +29,12 @@ const audience = [
   "Quer entender por que seu portfólio não gera oportunidades e como melhorar.",
 ];
 
-const facts = [
-  { value: "4 encontros", text: "individuais, por chamada de vídeo" },
-  { value: "Suporte", text: "durante os 30 dias" },
-];
-
-const weekSteps = [
-  { title: "Encontro individual", text: "Por chamada de vídeo, ao vivo, comigo: a gente trabalha o momento em que você está." },
-  { title: "Materiais personalizados", text: "Depois do encontro, você recebe um plano de ação, pronto pra aplicar." },
-  { title: "Suporte", text: "Tirar uma dúvida, mostrar uma proposta, aprovar um roteiro antes de gravar: quem te responde sou eu." },
-];
-
 // ícones: caminhos SVG de traço, no viewBox 0 0 24 24
 const method = [
-  { title: "Diagnosticar", text: "Um olhar atento pro seu perfil: bio, portfólio e nicho prioritário.", icon: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3" },
-  { title: "Ajustar", text: "O que precisa mudar vira próximos passos que cabem na sua rotina.", icon: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" },
-  { title: "Executar", text: "Você grava e aplica, com roteiros aprovados antes de gravar.", icon: "M3 8h18v12H3zM3 8l1.5-4.5 16 3L21 8M10 11.5v5l4.5-2.5z" },
-  { title: "Otimizar", text: "Com feedback em cima do que você fez, ajusta e segue.", icon: "M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5" },
+  { title: "Diagnosticar", text: "Identificamos seu potencial, seus diferenciais e o que falta para monetizar seu conteúdo.", icon: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3" },
+  { title: "Estruturar", text: "Construímos sua estratégia de posicionamento e um portfólio pensado para atrair marcas.", icon: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" },
+  { title: "Executar", text: "Você cria conteúdos estratégicos e aprende a buscar oportunidades de trabalhos remunerados.", icon: "M3 8h18v12H3zM3 8l1.5-4.5 16 3L21 8M10 11.5v5l4.5-2.5z" },
+  { title: "Evoluir", text: "Ajustamos sua estratégia para que você continue criando, prospectando e negociando com autonomia.", icon: "M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5" },
 ];
 
 const methodTilt = ["lg:-rotate-1", "lg:rotate-1 lg:mt-3", "lg:-rotate-[0.6deg]", "lg:rotate-1 lg:mt-3"];
@@ -60,25 +46,6 @@ const buildTopics = [
   { title: "Rotina", text: "Uma semana organizada, com blocos de gravação que cabem na sua agenda." },
 ];
 
-const bonuses = [
-  { title: "Como ganhar em dólar e começar no nicho tech", text: "O caminho pra fechar campanhas com marcas de fora e entrar no nicho de tecnologia.", icon: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10z" },
-  { title: "Template de roteiro que as marcas amam", text: "Uma estrutura pronta pra adaptar ao seu jeito de falar.", icon: "M6 2h9l4 4v16H6zM14 2v5h5M9 12h7M9 16h7" },
-  { title: "Pack de mensagens e prompts", text: "Mensagens pra falar com as marcas e comandos prontos pra usar com IA.", icon: "M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z" },
-];
-const bonusTilt = ["lg:-rotate-1", "lg:rotate-[0.8deg] lg:mt-2.5", "lg:-rotate-[0.6deg]"];
-
-const included = [
-  "4 encontros individuais",
-  "Análise completa do perfil",
-  "Análise do posicionamento",
-  "Diagnóstico do conteúdo",
-  "Revisão do portfólio",
-  "Estrutura de abordagem",
-  "Cronograma de conteúdo",
-  "Plano de ação personalizado",
-  "Suporte direto comigo durante os 30 dias",
-];
-
 const topBar = "Para quem quer monetizar criando conteúdo";
 
 // prints de feedback: só reais e autorizados, sem dados que identifiquem quem não autorizou.
@@ -88,7 +55,7 @@ const feedbackPrints: { src: string; alt: string; w?: number; h?: number }[] = [
   { src: "/images/feedbacks/feedback-01.png", w: 708, h: 1154, alt: "Print da Rulya Pimentel, aprovada em 1 mês: \"Miga, eu fui aprovada na minha primeira campanha\"" },
   { src: "/images/feedbacks/feedback-02.png", w: 708, h: 1008, alt: "Print da Barbara Jandes, aprovada em 1 mês: \"Fechei minha primeira parceria\" e \"Passei na fase teste e vou ganhar em DÓLARRR!!!\"" },
   { src: "/images/feedbacks/feedback-03.png", w: 708, h: 1106, alt: "Print da Sarah Carvalho, que com 60 seguidores fechou parcerias em dólar: proposta com fixo mensal de U$ 200,00 e \"Tenho que gravar 2 vídeos pra eles hoje\"" },
-  { src: "/images/feedbacks/feedback-04.png", w: 708, h: 952, alt: "Print da Thais Carvalho, aprovação depois do primeiro encontro: \"Publi de R$ 202,39 te esperando!\", \"LOREN, eu nem tô acreditando que é real\" e \"Isso é combustível pra quando eu duvidar de mim\"" },
+  { src: "/images/feedbacks/feedback-04.png", w: 722, h: 695, alt: "Print da Thais Carvalho, 1 mês de mentoria com 3 parcerias fechadas: \"Eu jamais me via com 1 mês já conseguindo fechar 3 parcerias pagas\" e \"potencial você tem de sobra pra se tornar a maior das maiores\"" },
   { src: "/images/feedbacks/feedback-05.png", w: 708, h: 718, alt: "Print da Anna Lacerda, 2 campanhas aprovadas em menos de 1 mês: \"FUI APROVADA EM MAIS UMA\"" },
   { src: "/images/feedbacks/feedback-06.png", w: 708, h: 828, alt: "Print da Lara Rocha, com post viralizado de +38 mil views: \"Recebi um e-mail de uma parceria estrangeira!!\" e uma agência oferecendo parceria com 3 restaurantes e cafés" },
   { src: "/images/feedbacks/feedback-07.png", w: 708, h: 854, alt: "Print da Karina Santos, evolução nítida nos vídeos: \"hoje junto com você eu realmente estou vendo evolução\"" },
@@ -151,18 +118,24 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
       <div class="flex flex-col gap-4 md:pb-8">
         <div data-reveal class="flex flex-wrap gap-2">
           <span class="rounded-full bg-rose px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] uppercase">Mentoria individual</span>
-          <span class="rounded-full bg-sky px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] uppercase">30 dias</span>
         </div>
         <h1 data-reveal style="--reveal-delay: 80ms;" class="font-display text-[clamp(2.5rem,min(5.6vw,11vh),5rem)] leading-[1] text-wine">
-          Monetize seu conteúdo do jeito que <span class="italic">cabe na sua rotina.</span>
+          Aprenda a ganhar dinheiro <span class="italic">criando conteúdo para marcas.</span>
         </h1>
         <p data-reveal style="--reveal-delay: 140ms;" class="max-w-xl text-lg leading-relaxed text-wine-soft">
-          Mentoria individual: diagnóstico, direção e material feito só pra você, com suporte durante toda a mentoria.
+          Uma mentoria individual e personalizada para você aprender a produzir conteúdos estratégicos, conquistar oportunidades remuneradas e atuar profissionalmente como creator UGC.
         </p>
         <div data-reveal style="--reveal-delay: 200ms;" class="mt-2 flex flex-wrap items-center gap-3">
           <a href={cta.href} target={cta.target} rel={cta.rel} class={primaryButton}>{cta.label}</a>
-          <a href="#como-funciona" class="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-wine px-7 py-3.5 font-semibold text-wine transition-transform hover:-translate-y-0.5">Ver como funciona</a>
+          <a href="#metodo" class="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-wine px-7 py-3.5 font-semibold text-wine transition-transform hover:-translate-y-0.5">Ver como funciona</a>
         </div>
+        <p data-reveal style="--reveal-delay: 240ms;" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-wine-soft">
+          <span>4 encontros individuais</span>
+          <span aria-hidden="true" class="text-wine-soft/50">·</span>
+          <span>Plano de ação personalizado</span>
+          <span aria-hidden="true" class="text-wine-soft/50">·</span>
+          <span>Suporte pelo WhatsApp</span>
+        </p>
       </div>
       <div data-reveal style="--reveal-delay: 120ms;" class="flex justify-center md:self-end">
         <div class="relative aspect-[4/5] w-full max-w-[420px] md:max-w-[min(100%,calc((100svh-6.75rem-2rem)*0.8),640px)]">
@@ -187,41 +160,36 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
       </ul>
     </div></section>
 
-    <!-- O FORMATO -->
-    <section id="como-funciona" class="scroll-mt-20 border-y-[1.5px] border-wine bg-rose py-14 sm:py-20">
-      <div class="mx-auto max-w-[1320px] px-6">
-        <div data-reveal class="hard-shadow overflow-hidden rounded-[32px] border-[1.5px] border-wine bg-offwhite">
-          <div class="grid md:grid-cols-[3fr_2fr]">
-            <div class="flex flex-col justify-center gap-5 px-7 py-10 sm:px-12 sm:py-14">
-              <h2 class={sectionTitle}>O <span class={`italic ${marker}`}>formato</span></h2>
-              <p class="max-w-xl text-lg leading-relaxed text-wine-soft">
-                Nada de aula pronta pra assistir e se virar depois. Durante 30 dias, você tem 4 encontros individuais por chamada de vídeo, em datas combinadas com você, e cada conversa parte do seu perfil, do seu nicho e da sua rotina. Cada encontro segue o mesmo ritmo:
-              </p>
-            </div>
-            <div class="border-t-[1.5px] border-wine bg-sky px-7 py-9 sm:px-10 md:border-t-0 md:border-l-[1.5px]">
-              <h3 class="mb-6 text-xs font-semibold tracking-[0.14em] text-wine uppercase">A cada encontro</h3>
-              <ol class="flex flex-col">
-                {weekSteps.map((step, i) => (
-                  <li class="relative flex gap-4 pb-7 last:pb-0">
-                    {i < weekSteps.length - 1 && <span aria-hidden="true" class="absolute top-10 bottom-1 left-[18px] border-l-[1.5px] border-dashed border-wine/50"></span>}
-                    <span aria-hidden="true" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-wine bg-offwhite text-xs font-semibold text-wine shadow-[2px_2px_0_var(--color-wine)]">{String(i + 1).padStart(2, "0")}</span>
-                    <div class="flex flex-col gap-1">
-                      <h4 class="font-display text-[22px] leading-tight text-wine">{step.title}</h4>
-                      <p class="leading-snug">{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+    <!-- SUA MENTORA -->
+    <section id="sobre" class="stripes scroll-mt-20 border-y-[1.5px] border-wine px-6 py-14 sm:py-16">
+      <div data-reveal class="hard-shadow mx-auto grid max-w-5xl items-center gap-10 rounded-[40px] border-[1.5px] border-wine bg-offwhite px-7 py-10 sm:px-12 sm:py-12 max-md:grid-cols-1 max-md:gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-5 max-md:contents">
+          <div class="flex items-center gap-4 max-md:order-1">
+            <span aria-hidden="true" class="relative h-16 w-[72px] shrink-0">
+              <Sparkle class="sparkle-animate absolute top-1 left-0 h-12 w-12 text-wine" style="--sparkle-dur: 2.4s; --sparkle-delay: 0s;" />
+              <Sparkle class="sparkle-animate absolute top-0 right-0 h-4 w-4 text-sky" outline style="--sparkle-dur: 1.8s; --sparkle-delay: 0.4s;" />
+              <Sparkle class="sparkle-animate absolute right-0.5 bottom-0 h-5 w-5 text-rose" outline style="--sparkle-dur: 2.6s; --sparkle-delay: 0.9s;" />
+            </span>
+            <h2 class={sectionTitle}>Sua <span class="italic">mentora</span></h2>
           </div>
-          <dl class="grid border-t-[1.5px] border-wine bg-rose/40 sm:grid-cols-2">
-            {facts.map((item, i) => (
-              <div class={`flex flex-wrap items-baseline justify-center gap-x-2 px-4 py-4 text-center ${i ? "border-t-[1.5px] border-wine sm:border-t-0 sm:border-l-[1.5px]" : ""}`}>
-                <dt class="order-2 text-sm text-wine-deep">{item.text}</dt>
-                <dd class="order-1 font-display text-xl text-wine italic">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div class="flex flex-col gap-5 max-md:order-3 md:contents">
+          <p class="text-lg leading-relaxed">
+            Sou Loren Martins, creator UGC, mentora e especialista em <strong class="text-wine">conteúdos virais e de performance</strong>. Já trabalhei com <strong class="text-wine">marcas nacionais e internacionais</strong>.
+          </p>
+          <p class="text-lg leading-relaxed">
+            Comecei no UGC enquanto <strong class="text-wine">ainda trabalhava CLT</strong> e fechei minhas primeiras parcerias <strong class="text-wine">antes dos mil seguidores</strong>.
+          </p>
+          <p class="text-lg leading-relaxed">
+            Hoje, recebo propostas de marcas diariamente e compartilho com minhas alunas o que aprendi na prática: desde a produção de vídeos até o posicionamento, a prospecção e a negociação.
+          </p>
+          <p class="text-lg leading-relaxed">
+            Minha missão é te ajudar a transformar a criação de conteúdo em uma fonte de renda, com <strong class="text-wine">direcionamento, estratégia e autonomia</strong> para construir sua própria trajetória profissional.
+          </p>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" class="w-fit font-semibold text-wine underline underline-offset-4">@bylorenmartins</a>
+          </div>
+        </div>
+        <div class="flex justify-center max-md:order-2 max-md:pt-8">
+          <OvalPortrait src="/images/mentoria-sobre.jpg" alt="Loren Martins sorrindo enquanto olha para o celular, de blazer bege" arcText="quem vai te acompanhar" arcOffset={14} />
         </div>
       </div>
     </section>
@@ -230,8 +198,8 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
     <section id="metodo" class="mx-auto flex max-w-[1320px] scroll-mt-[4.5rem] flex-col justify-center gap-10 px-6 py-14 sm:py-16 lg:min-h-[calc(100svh-4.5rem)] lg:gap-8 lg:py-10">
       <div class="flex flex-col items-center gap-3 text-center">
         <span data-reveal class="rounded-full border-[1.5px] border-wine px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] text-wine uppercase">O método</span>
-        <h2 data-reveal style="--reveal-delay: 60ms;" class={sectionTitle}>Quatro etapas, <span class={`italic ${marker}`}>um caminho só seu</span></h2>
-        <p data-reveal style="--reveal-delay: 100ms;" class="mt-1 max-w-2xl text-lg leading-relaxed text-wine-soft">Um processo claro, do olhar pro seu perfil ao ajuste do que você já colocou em prática.</p>
+        <h2 data-reveal style="--reveal-delay: 60ms;" class={sectionTitle}>Do conteúdo <span class={`italic ${marker}`}>à monetização</span></h2>
+        <p data-reveal style="--reveal-delay: 100ms;" class="mt-1 max-w-2xl text-lg leading-relaxed text-wine-soft">Quatro encontros individuais e um plano personalizado para transformar sua criatividade em oportunidades de renda.</p>
       </div>
       <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {method.map((step, i) => (
@@ -249,37 +217,6 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
       <p data-reveal class="text-center text-sm font-semibold tracking-[0.08em] text-wine-soft uppercase">
         Pronta pra começar? <a href={cta.href} target={cta.target} rel={cta.rel} class="ml-1 text-wine underline underline-offset-4">{cta.label} →</a>
       </p>
-    </section>
-
-    <!-- SUA MENTORA -->
-    <section id="sobre" class="stripes scroll-mt-20 border-y-[1.5px] border-wine px-6 py-14 sm:py-16">
-      <div data-reveal class="hard-shadow mx-auto grid max-w-5xl items-center gap-10 rounded-[40px] border-[1.5px] border-wine bg-offwhite px-7 py-10 sm:px-12 sm:py-12 max-md:grid-cols-1 max-md:gap-6 md:grid-cols-2">
-        <div class="flex flex-col gap-5 max-md:contents">
-          <div class="flex items-center gap-4 max-md:order-1">
-            <span aria-hidden="true" class="relative h-16 w-[72px] shrink-0">
-              <Sparkle class="sparkle-animate absolute top-1 left-0 h-12 w-12 text-wine" style="--sparkle-dur: 2.4s; --sparkle-delay: 0s;" />
-              <Sparkle class="sparkle-animate absolute top-0 right-0 h-4 w-4 text-sky" outline style="--sparkle-dur: 1.8s; --sparkle-delay: 0.4s;" />
-              <Sparkle class="sparkle-animate absolute right-0.5 bottom-0 h-5 w-5 text-rose" outline style="--sparkle-dur: 2.6s; --sparkle-delay: 0.9s;" />
-            </span>
-            <h2 class={sectionTitle}>Sua <span class="italic">mentora</span></h2>
-          </div>
-          <div class="flex flex-col gap-5 max-md:order-3 md:contents">
-          <p class="text-lg leading-relaxed">
-            Sou Loren Martins, criadora UGC e especialista em <strong class="text-wine">cases virais e de performance</strong>, com <strong class="text-wine">mais de 60 marcas nacionais e internacionais</strong> atendidas.
-          </p>
-          <p class="text-lg leading-relaxed">
-            Uno estratégia, criatividade e conhecimento de plataformas para desenvolver conteúdos que prendem a atenção, despertam interesse e ajudam marcas a alcançar seus objetivos.
-          </p>
-          <p class="text-lg leading-relaxed">
-            Comecei no UGC enquanto <strong class="text-wine">ainda trabalhava CLT</strong> e conquistei minhas primeiras parcerias <strong class="text-wine">antes dos mil seguidores</strong>. Hoje, recebo inbounds de marcas todos os dias e ensino outras creators a aplicar, na prática, as estratégias que me trouxeram até aqui.
-          </p>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" class="w-fit font-semibold text-wine underline underline-offset-4">@bylorenmartins</a>
-          </div>
-        </div>
-        <div class="flex justify-center max-md:order-2 max-md:pt-8">
-          <OvalPortrait src="/images/mentoria-sobre.jpg" alt="Loren Martins sorrindo enquanto olha para o celular, de blazer bege" arcText="quem vai te acompanhar" arcOffset={14} />
-        </div>
-      </div>
     </section>
 
     <!-- O QUE A GENTE CONSTRÓI -->
@@ -307,38 +244,20 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
       </div>
     </section>
 
-    <!-- BÔNUS -->
-    <section class="border-y-[1.5px] border-wine bg-sky py-14 sm:py-16">
-      <div class="mx-auto flex max-w-[1320px] flex-col gap-11 px-6">
-        <div class="flex flex-col items-center gap-3.5 text-center">
-          <span data-reveal class="flex w-fit -rotate-2 items-center gap-1.5 rounded-full border-[1.5px] border-wine bg-rose px-3.5 py-1 text-xs font-semibold tracking-[0.08em] text-wine uppercase shadow-[2px_2px_0_var(--color-wine)]">
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10.500 3 8 3a2.500 2.500 0 0 0 0 5zM12 8s1.500-5 4-5a2.500 2.500 0 0 1 0 5z" /></svg>
-            Bônus exclusivos
+    <!-- PLATAFORMA DAS ALUNAS -->
+    <section id="plataforma" class="scroll-mt-20 border-b-[1.5px] border-wine bg-rose/40 py-14 sm:py-20">
+      <div class="mx-auto flex max-w-[1320px] flex-col gap-6 px-6">
+        <div class="flex max-w-2xl flex-col gap-5">
+          <span data-reveal class="flex w-fit items-center gap-1.5 rounded-full border-[1.5px] border-wine bg-sky px-3.5 py-1 text-xs font-semibold tracking-[0.08em] text-wine uppercase shadow-[2px_2px_0_var(--color-wine)]">
+            Bônus exclusivo
           </span>
-          <h2 data-reveal style="--reveal-delay: 60ms;" class={sectionTitle}>Além da mentoria, <span class="italic">você também leva</span></h2>
+          <h2 data-reveal style="--reveal-delay: 60ms;" class={sectionTitle}>Sua própria <span class={`italic ${marker}`}>plataforma</span></h2>
+          <p data-reveal style="--reveal-delay: 100ms;" class="max-w-xl text-lg leading-relaxed text-wine-soft">
+            Durante a mentoria, você tem seu próprio espaço pra acompanhar o progresso: tarefas, marcas e portfólio organizados num lugar só, sempre atualizado com o que a gente combina.
+          </p>
         </div>
-        <ul data-bonus-carousel class="grid gap-6 lg:grid-cols-3 max-md:-mx-6 max-md:touch-pan-y max-md:overflow-x-clip max-md:px-6 max-md:py-5">
-          {bonuses.map((b, i) => (
-            <li data-reveal style={`--reveal-delay: ${i * 90}ms;`} class={`relative flex flex-col gap-2.5 rounded-[24px] border-[1.5px] border-wine bg-offwhite p-7 shadow-[6px_6px_0_var(--color-wine)] max-md:col-start-1 max-md:row-start-1 max-md:w-[80%] max-md:justify-self-center ${bonusTilt[i]}`}>
-              <span class="absolute -top-3.5 right-5 rotate-3 rounded-full border-[1.5px] border-wine bg-rose px-3 py-1 text-xs font-bold text-wine shadow-[2px_2px_0_var(--color-wine)]">Bônus {i + 1}</span>
-              <span aria-hidden="true" class="mb-2 flex h-[60px] w-[60px] items-center justify-center rounded-full border-[1.5px] border-wine bg-sky text-wine shadow-[3px_3px_0_var(--color-wine)]">
-                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={b.icon} /></svg>
-              </span>
-              <h3 class="font-display text-[30px] leading-[1.1] text-wine">{b.title}</h3>
-              <p class="text-[17px] leading-relaxed">{b.text}</p>
-            </li>
-          ))}
-        </ul>
-        <div class="-mt-4 flex flex-col items-center gap-3 md:hidden">
-          <div data-bonus-dots class="flex justify-center"></div>
-          <div class="flex gap-4">
-            <button type="button" data-bonus-prev aria-label="Bônus anterior" class="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-wine bg-offwhite text-wine shadow-[3px_3px_0_var(--color-wine)] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
-              <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
-            </button>
-            <button type="button" data-bonus-next aria-label="Próximo bônus" class="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-wine bg-wine text-offwhite shadow-[3px_3px_0_var(--color-rose)] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
-              <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
-            </button>
-          </div>
+        <div data-reveal style="--reveal-delay: 120ms;" class="min-w-0">
+          <PlatformShowcase />
         </div>
       </div>
     </section>
@@ -368,64 +287,6 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
       </div>
     </section>
 
-    <!-- INVESTIMENTO -->
-    <section id="investimento" class="stripes scroll-mt-20 px-6 py-14 sm:py-20">
-      <div data-reveal class="hard-shadow relative mx-auto grid max-w-5xl rounded-[40px] border-[1.5px] border-wine bg-offwhite md:grid-cols-[1fr_1fr]">
-        <div class="flex flex-col gap-6 px-7 py-10 sm:px-12 sm:py-12">
-          <h2 class="flex items-center gap-3 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-tight text-wine">
-            <Sparkle class="h-6 w-6 shrink-0 text-wine" />
-            Você recebe
-          </h2>
-          <ul class="flex flex-col gap-3.5">
-            {included.map((item) => (
-              <li class="flex items-start gap-3 text-lg leading-snug">
-                <span aria-hidden="true" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-wine text-offwhite">
-                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-          <div class="flex items-center gap-3 rounded-2xl border-[1.5px] border-dashed border-wine bg-sky px-4 py-3">
-            <span aria-hidden="true" class="flex h-9 w-9 shrink-0 -rotate-6 items-center justify-center rounded-full border-[1.5px] border-wine bg-rose text-wine">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10.500 3 8 3a2.500 2.500 0 0 0 0 5zM12 8s1.500-5 4-5a2.500 2.500 0 0 1 0 5z" /></svg>
-            </span>
-            <p class="leading-snug"><strong class="font-display text-lg font-normal text-wine italic">3 bônus:</strong> como ganhar em dólar e começar no tech, template de roteiro, pack de mensagens e prompts</p>
-          </div>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-5 border-t-[1.5px] border-wine px-7 py-10 text-center sm:px-12 sm:py-12 md:border-t-0 md:border-l-[1.5px]">
-          <h2 class="flex items-center gap-3 text-sm font-semibold tracking-[0.14em] text-wine uppercase">
-            <Sparkle class="sparkle-animate h-5 w-5 text-wine" style="--sparkle-dur: 2.4s;" />
-            Investimento
-            <Sparkle class="sparkle-animate h-5 w-5 text-wine" style="--sparkle-dur: 2.8s; --sparkle-delay: 0.5s;" />
-          </h2>
-          {LISTA_DE_ESPERA ? (
-            <div id="lista-de-espera" class="flex w-full scroll-mt-28 flex-col gap-5">
-              <p class="text-lg leading-snug text-wine"><strong class="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-normal">Vagas encerradas.</strong><br />Entre na lista de espera das próximas vagas:</p>
-              <form data-lead-form action="https://api.web3forms.com/submit" method="POST" class="flex flex-col gap-3.5 text-left">
-                <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
-                <input type="hidden" name="subject" value="Lista de espera da mentoria" />
-                <p hidden><label>Não preencha <input name="botcheck" /></label></p>
-                <label class="flex flex-col gap-1.5 text-[13px] font-semibold tracking-[0.04em]">Seu nome<input required name="nome" autocomplete="name" class="min-h-12 w-full rounded-xl border-[1.5px] border-wine/30 bg-white px-4 text-base font-normal text-wine-deep focus:border-wine focus:outline-none" /></label>
-                <label class="flex flex-col gap-1.5 text-[13px] font-semibold tracking-[0.04em]">WhatsApp<input required type="tel" inputmode="tel" name="whatsapp" autocomplete="tel" placeholder="(11) 91234-5678" data-br-phone data-invalid-msg="Digite um WhatsApp válido com DDD, ex.: (11) 91234-5678." class="min-h-12 w-full rounded-xl border-[1.5px] border-wine/30 bg-white px-4 text-base font-normal text-wine-deep placeholder:text-wine-soft/60 focus:border-wine focus:outline-none" /></label>
-                <label class="flex flex-col gap-1.5 text-[13px] font-semibold tracking-[0.04em]"><span>Seu @ no Instagram ou TikTok <span class="font-normal text-wine-soft">(opcional)</span></span><input name="perfil" placeholder="@seuperfil" class="min-h-12 w-full rounded-xl border-[1.5px] border-wine/30 bg-white px-4 text-base font-normal text-wine-deep placeholder:text-wine-soft/60 focus:border-wine focus:outline-none" /></label>
-                <button type="submit" class={`${primaryButton} mt-1 w-full`}>Entrar na lista de espera</button>
-                <p data-form-error hidden class="text-sm">Não consegui enviar agora. Me chama no <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" class="underline">WhatsApp</a>.</p>
-              </form>
-              <p data-form-success hidden class="font-display text-2xl leading-snug text-wine">Pronto, você está na lista! 💌 <span class="block pt-2 font-body text-base text-wine-soft">Quando as vagas abrirem, eu te chamo no WhatsApp.</span></p>
-            </div>
-          ) : (
-            <>
-              <p class="font-display text-[clamp(4rem,8vw,6.5rem)] leading-none text-wine">{PRECO_MENTORIA}</p>
-              <p class="text-sm font-semibold tracking-[0.1em] text-wine-soft uppercase">Pix ou cartão*</p>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" class={`${primaryButton} w-full`}>Quero minha vaga</a>
-            </>
-          )}
-          </div>
-        <span class="absolute -top-4 right-6 rotate-3 rounded-full border-[1.5px] border-wine bg-rose px-4 py-1.5 text-sm font-bold text-wine shadow-[2px_2px_0_var(--color-wine)]">Vagas limitadas.</span>
-      </div>
-    </section>
-
     <!-- PERGUNTAS FREQUENTES -->
     <section id="perguntas" class="mx-auto grid max-w-[1320px] scroll-mt-20 items-start gap-10 border-t-[1.5px] border-wine px-6 py-14 sm:py-20 md:grid-cols-[2fr_3fr]">
       <h2 data-reveal class={sectionTitle}>Perguntas <span class="italic">frequentes</span></h2>
@@ -448,7 +309,7 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
     <div aria-hidden="true" class="h-7" style="background: repeating-linear-gradient(90deg, #F4C9D2 0 40px, #BFD9EE 40px 80px, #FAF6EF 80px 120px);"></div>
     <div class="mx-auto flex max-w-[1320px] flex-col items-center gap-6 px-6 pt-14 pb-12 text-center sm:pt-20 sm:pb-16">
       <h2 data-reveal class="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.05] max-w-4xl text-rose">Você pode continuar tentando adivinhar o que falta. <span class="text-sky italic">Ou perguntar pra quem já passou por isso.</span></h2>
-      <a data-reveal style="--reveal-delay: 80ms;" href={cta.href} target={cta.target} rel={cta.rel} class="inline-flex min-h-12 items-center justify-center rounded-full bg-rose px-8 py-3.5 font-semibold text-wine transition-transform hover:-translate-y-0.5 focus-visible:outline-offwhite">{LISTA_DE_ESPERA ? `${cta.label} →` : `Quero minha vaga · ${PRECO_MENTORIA} →`}</a>
+      <a data-reveal style="--reveal-delay: 80ms;" href={cta.href} target={cta.target} rel={cta.rel} class="inline-flex min-h-12 items-center justify-center rounded-full bg-rose px-8 py-3.5 font-semibold text-wine transition-transform hover:-translate-y-0.5 focus-visible:outline-offwhite">{cta.label} →</a>
       <p data-reveal style="--reveal-delay: 140ms;" class="font-semibold">Vagas limitadas.</p>
     </div>
     <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 border-t border-offwhite/25 px-6 pt-6 pb-24 text-sm md:pb-8">
@@ -461,17 +322,6 @@ const sectionTitle = "font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.0
   </footer>
 
   <script>
-    import { initCoverflow } from "../scripts/coverflow";
-
-    // bônus no celular: carrossel; no desktop os 3 cards ficam lado a lado e nada disso roda
-    const list = document.querySelector<HTMLElement>("[data-bonus-carousel]");
-    const dotsBox = document.querySelector<HTMLElement>("[data-bonus-dots]");
-    const prevBtn = document.querySelector<HTMLElement>("[data-bonus-prev]");
-    const nextBtn = document.querySelector<HTMLElement>("[data-bonus-next]");
-    if (list && dotsBox && prevBtn && nextBtn) {
-      initCoverflow({ list, dotsBox, prevBtn, nextBtn, mobileQuery: "(max-width: 767px)", dotLabel: "Bônus" });
-    }
-
     // telefone BR: máscara (11) 91234-5678 e validação de DDD, 9º dígito e número repetido
     const DDDS = new Set("11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99".split(" "));
     const nationalDigits = (value: string) => {

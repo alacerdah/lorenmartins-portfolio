@@ -1,0 +1,224 @@
+---
+// Mockup interativo do sistema das alunas (só notebook), usado como bônus exclusivo na página
+// da mentoria. As 4 abas espelham as abas reais do sistema (Meu dia, Marcas e campanhas,
+// Portfólio, Encontros e materiais) pra quem visita a página clicar e ver como funciona.
+// O conteúdo de cada aba é estilizado pra combinar com a identidade visual do site: não é
+// um print real do sistema.
+
+const tabs = [
+  { id: "dia", label: "Meu dia" },
+  { id: "marcas", label: "Marcas e campanhas" },
+  { id: "portfolio", label: "Portfólio" },
+  { id: "encontros", label: "Encontros e materiais" },
+];
+
+const stats = [
+  { label: "Vídeos no portfólio", value: 4, goal: 8 },
+  { label: "Marcas abordadas no mês", value: 6, goal: 10 },
+];
+
+const tasks = [
+  { done: true, text: "Definir nicho prioritário" },
+  { done: true, text: "Abordar 3 marcas novas" },
+  { done: false, text: "Gravar roteiro aprovado" },
+];
+
+const pipeline = [
+  { label: "Abordada", cards: ["Natura", "Quem Disse, Berenice?", "Vivara"] },
+  { label: "Negociando", cards: ["Boticário", "Melissa"] },
+  { label: "Fechada", cards: ["Tang"] },
+  { label: "Em produção", cards: [] },
+  { label: "Entregue e pago", cards: [] },
+];
+
+const nichos = [
+  {
+    nome: "Beleza",
+    videos: "2 vídeos",
+    itens: [
+      { titulo: "GRWM", status: "Roteiro" },
+      { titulo: "Review", status: "Gravado" },
+    ],
+  },
+  {
+    nome: "Lifestyle",
+    videos: "2 vídeos",
+    itens: [
+      { titulo: "Unboxing", status: "Roteiro" },
+      { titulo: "Review", status: "Publicado" },
+    ],
+  },
+  {
+    nome: "Casa",
+    videos: "1 vídeo",
+    itens: [{ titulo: "Review", status: "Roteiro" }],
+  },
+];
+
+const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
+---
+
+<div class="mockup-wrap relative mx-auto w-full min-w-0 max-w-[980px] select-none" data-platform-mockup>
+  <!-- NOTEBOOK -->
+  <div class="relative min-w-0 -rotate-[0.6deg]">
+    <div class="hard-shadow min-w-0 overflow-hidden rounded-[24px] border-[1.5px] border-wine bg-wine-deep p-[12px] pb-0">
+      <div class="min-w-0 overflow-hidden rounded-[14px] border border-wine/30 bg-offwhite">
+        <!-- barra do app -->
+        <div class="flex items-center gap-2.5 border-b border-wine/15 bg-offwhite px-6 py-3.5">
+          <span class="flex gap-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-rose"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-sky"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-wine/25"></span>
+          </span>
+          <span class="ml-auto font-display text-sm text-wine italic">Mentoria · Loren Martins</span>
+        </div>
+        <!-- abas (clicáveis) -->
+        <div class="flex flex-wrap gap-2 border-b border-wine/15 bg-offwhite px-6 py-3.5 sm:gap-2.5 sm:px-8">
+          {tabs.map((t, i) => (
+            <button
+              type="button"
+              data-plat-tab={t.id}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class="min-h-[38px] rounded-full border-[1.5px] border-wine px-4 text-[13px] font-semibold text-wine transition-colors hover:bg-rose aria-pressed:bg-wine aria-pressed:text-offwhite sm:px-5 sm:text-sm"
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <!-- conteúdo -->
+        <div class="min-h-[360px] min-w-0 px-7 py-6 sm:px-10 sm:py-8">
+          <!-- MEU DIA -->
+          <div data-plat-panel="dia" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Meu dia</span>
+              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Sua rotina, organizada.</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              {stats.map((s) => (
+                <div class="rounded-[12px] border border-wine/15 bg-offwhite px-4 py-3">
+                  <span class="text-[10px] leading-tight font-semibold tracking-[0.04em] text-wine-soft uppercase">{s.label}</span>
+                  <div class="font-display text-2xl leading-tight text-wine">
+                    {s.value}<span class="text-sm text-wine-soft">/{s.goal}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div class="flex flex-col gap-2.5 rounded-[14px] border border-wine/15 bg-sky/50 px-5 py-4">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-semibold tracking-[0.1em] text-wine uppercase">Minhas tarefas</span>
+                <span class="text-xs text-wine-soft">2 de 3 concluídas</span>
+              </div>
+              {tasks.map((t) => (
+                <div class="flex items-center gap-3 text-base text-wine-deep">
+                  <span class={`flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[5px] border ${t.done ? "border-wine bg-wine" : "border-wine/40 bg-offwhite"}`}>
+                    {t.done && (
+                      <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-offwhite" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="m5 12 5 5 9-10" /></svg>
+                    )}
+                  </span>
+                  <span class={t.done ? "text-wine-soft line-through" : ""}>{t.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- MARCAS E CAMPANHAS -->
+          <div data-plat-panel="marcas" class="hidden min-w-0 flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Marcas e campanhas</span>
+              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Pipeline de marcas</span>
+            </div>
+            <div class="flex min-w-0 gap-2.5 overflow-x-auto pb-1">
+              {pipeline.map((col) => (
+                <div class="flex w-[150px] shrink-0 flex-col gap-2 rounded-[12px] border border-wine/15 bg-sky/30 p-2.5">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-[10px] leading-tight font-semibold tracking-[0.04em] text-wine uppercase">{col.label}</span>
+                    <span class="shrink-0 text-[11px] text-wine-soft">{col.cards.length}</span>
+                  </div>
+                  {col.cards.length > 0 ? (
+                    col.cards.map((c) => (
+                      <div class="rounded-[9px] border border-wine/15 bg-offwhite px-2.5 py-2 text-[12px] leading-tight text-wine-deep">{c}</div>
+                    ))
+                  ) : (
+                    <div class="rounded-[9px] border border-dashed border-wine/20 px-2.5 py-2 text-center text-[11px] text-wine-soft/60">—</div>
+                  )}
+                </div>
+              ))}
+            </div>
+            <button type="button" class="self-start rounded-full border-[1.5px] border-wine px-4 py-1.5 text-[13px] font-semibold text-wine">+ Registrar abordagem</button>
+          </div>
+
+          <!-- PORTFÓLIO -->
+          <div data-plat-panel="portfolio" class="hidden flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Portfólio</span>
+              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">2 a 3 vídeos por nicho</span>
+            </div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {nichos.map((n) => (
+                <div class="flex flex-col gap-2.5 rounded-[14px] border border-wine/15 bg-offwhite px-4 py-3.5">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-display text-lg text-wine-deep">{n.nome}</span>
+                    <span class="text-[11px] text-wine-soft">{n.videos}</span>
+                  </div>
+                  {n.itens.map((item) => (
+                    <div class="flex items-center gap-2 rounded-[9px] bg-sky/40 px-3 py-2 text-[13px] text-wine-deep">
+                      <span class="h-[7px] w-[7px] shrink-0 rounded-full bg-rose"></span>
+                      <span class="flex-1">{item.titulo}</span>
+                      <span class="shrink-0 rounded-full border border-wine/30 px-2 py-0.5 text-[10px] text-wine-soft">{item.status}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- ENCONTROS E MATERIAIS -->
+          <div data-plat-panel="encontros" class="hidden flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Encontros e materiais</span>
+              <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">Tudo da mentoria <i>num</i> lugar</span>
+            </div>
+            <div class="flex flex-col gap-2.5 rounded-[14px] border border-wine/15 bg-offwhite px-5 py-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold tracking-[0.1em] text-wine uppercase">Encontro 01</span>
+                <span class="rounded-full bg-sky px-2.5 py-1 text-xs font-semibold text-wine">Feito</span>
+              </div>
+              {materiais.map((m) => (
+                <div class="flex items-center justify-between gap-2 border-t border-wine/10 pt-3 text-base text-wine-deep">
+                  <span>{m}</span>
+                  <span class="shrink-0 rounded-full bg-sky/70 px-2.5 py-1 text-xs font-semibold text-wine">Abrir</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- base do notebook -->
+    <div class="relative mx-auto h-[16px] w-[86%] rounded-b-[10px] border-x-[1.5px] border-b-[1.5px] border-wine bg-wine-deep">
+      <span class="absolute top-0 left-1/2 h-[7px] w-[80px] -translate-x-1/2 rounded-b-[7px] bg-wine-deep"></span>
+    </div>
+  </div>
+</div>
+
+<p class="mx-auto mt-6 max-w-[420px] text-center text-[11px] text-wine-soft/80 italic">
+  Demonstração ilustrativa: nomes, tarefas e números são exemplos.
+</p>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-platform-mockup]").forEach((wrap) => {
+    wrap.querySelectorAll<HTMLButtonElement>("[data-plat-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.platTab;
+        wrap.querySelectorAll<HTMLButtonElement>("[data-plat-tab]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        wrap.querySelectorAll<HTMLElement>("[data-plat-panel]").forEach((panel) => {
+          const show = panel.dataset.platPanel === id;
+          panel.classList.toggle("hidden", !show);
+          panel.classList.toggle("flex", show);
+        });
+      });
+    });
+  });
+</script>
