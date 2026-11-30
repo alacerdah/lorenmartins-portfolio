@@ -154,9 +154,9 @@ const materiais = ["Diagnóstico", "Template de roteiro", "Lista de prompts"];
               <span class="text-xs font-semibold tracking-[0.14em] text-wine uppercase">Portfólio</span>
               <span class="font-display text-2xl text-wine-deep italic sm:text-3xl">2 a 3 vídeos por nicho</span>
             </div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="flex min-w-0 gap-3 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible">
               {nichos.map((n) => (
-                <div class="flex flex-col gap-2.5 rounded-[14px] border border-wine/15 bg-offwhite px-4 py-3.5">
+                <div class="flex w-[200px] shrink-0 flex-col gap-2.5 rounded-[14px] border border-wine/15 bg-offwhite px-4 py-3.5 sm:w-auto">
                   <div class="flex items-baseline justify-between">
                     <span class="font-display text-lg text-wine-deep">{n.nome}</span>
                     <span class="text-[11px] text-wine-soft">{n.videos}</span>

@@ -627,7 +627,7 @@ const linkOr = (url: string) => url || "#contato";
         <p class="text-wine-soft">{t("Toque num nicho para ver os trabalhos.", "Tap a niche to see the work.")}</p>
       </div>
       <div data-reveal class="flex items-start justify-between gap-4">
-        <div role="group" aria-label={t("Escolher nicho", "Choose a niche")} class="flex flex-wrap gap-3">
+        <div role="group" aria-label={t("Escolher nicho", "Choose a niche")} class="flex min-w-0 gap-3 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden">
           {otherNiches.map((n, i) => (
             <button
               type="button"
@@ -635,7 +635,7 @@ const linkOr = (url: string) => url || "#contato";
               data-bf-only={isSeasonal(n.id) ? "true" : undefined}
               hidden={isSeasonal(n.id)}
               aria-pressed={i === firstTab ? "true" : "false"}
-              class="min-h-12 rounded-full border-[1.5px] border-wine bg-offwhite px-6 text-[15px] font-semibold text-wine transition-colors hover:bg-rose aria-pressed:bg-wine aria-pressed:text-offwhite"
+              class="min-h-12 shrink-0 rounded-full border-[1.5px] border-wine bg-offwhite px-6 text-[15px] font-semibold whitespace-nowrap text-wine transition-colors hover:bg-rose aria-pressed:bg-wine aria-pressed:text-offwhite"
             >
               {n.label}
             </button>
