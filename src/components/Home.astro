@@ -84,9 +84,11 @@ const niches = [
 type Video = { niche: string; brand: string; format: string; src?: string; permalink?: string; embed?: string; poster?: string; first?: boolean; badge?: string | string[]; views?: number };
 const realVideos: Record<string, Partial<Video>[]> = {
   beleza: [
-    { brand: "Color Wow", src: "/videos/autocuidado-color-wow.mp4" },
+    { brand: "Color Wow", src: "/videos/autocuidado-color-wow.mp4", first: true },
+    { brand: "Banho Premium", src: "/videos/beleza-banho-premium.mp4", first: true },
+    { brand: "Neutrogena", src: "/videos/autocuidado-neutrogena.mp4", badge: "Aesthetic", first: true },
+    { brand: "Philips", format: t("Depilador", "Hair removal"), src: "/videos/beleza-philips-depilador.mp4", badge: t("+500 mil views", "500K+ views"), views: 500000, first: true },
     { brand: "Philips", src: "/videos/mais-vistos-philips-2.mp4", badge: t("+150 mil views", "150K+ views") },
-    { brand: "Neutrogena", src: "/videos/autocuidado-neutrogena.mp4", badge: "Aesthetic" },
     { brand: "Beleza Brasileira", src: "/videos/beleza-brasileira-3.mp4" },
     { brand: "Mauve", format: t("Cabelo", "Hair"), src: "/videos/beleza-mauve.mp4", badge: "Aesthetic" },
     { brand: "White Align", format: t("Caneta clareadora", "Teeth-whitening pen"), src: "/videos/beleza-white-align.mp4" },
@@ -95,9 +97,7 @@ const realVideos: Record<string, Partial<Video>[]> = {
     { brand: "Rosa Selvagem", src: "/videos/beleza-rosa-selvagem.mp4" },
     { brand: "Bianco", src: "/videos/beleza-bianco.mp4" },
     { brand: "CMC Lab", src: "/videos/beleza-cmc-lab.mp4" },
-    { brand: "Philips", format: t("Depilador", "Hair removal"), src: "/videos/beleza-philips-depilador.mp4", badge: t("+500 mil views", "500K+ views"), views: 500000 },
     { brand: "Philips", format: t("Depilador", "Hair removal"), src: "/videos/beleza-philips-depilador-2.mp4", badge: t("+300 mil views", "300K+ views"), views: 300000 },
-    { brand: "Banho Premium", src: "/videos/beleza-banho-premium.mp4" },
     { brand: "Banho Premium", src: "/videos/beleza-banho-premium-2.mp4" },
   ],
   "bem-estar": [
