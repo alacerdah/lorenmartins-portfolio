@@ -67,8 +67,7 @@ const niches = [
   // temporário: aba e botão só aparecem de 1º de outubro a 30 de novembro (e abrem primeiro), junto com a faixa do topo (ver script no fim).
   // A aba junta sozinha todos os vídeos com a etiqueta "Black Friday", de qualquer nicho
   { id: "black-friday", label: "Black Friday" },
-  { id: "beleza", label: t("Beleza", "Beauty") },
-  { id: "bodycare", label: t("Bodycare & Autocuidado", "Body Care & Self-Care") },
+  { id: "beleza", label: t("Beleza & Autocuidado", "Beauty & Self-Care") },
   { id: "tech", label: t("Tech & Educação", "Tech & Education") },
   { id: "experiencias", label: t("Experiências", "Experiences") },
   { id: "moda", label: t("Moda & Acessórios", "Fashion & Accessories") },
@@ -96,8 +95,6 @@ const realVideos: Record<string, Partial<Video>[]> = {
     { brand: "Rosa Selvagem", src: "/videos/beleza-rosa-selvagem.mp4" },
     { brand: "Bianco", src: "/videos/beleza-bianco.mp4" },
     { brand: "CMC Lab", src: "/videos/beleza-cmc-lab.mp4" },
-  ],
-  bodycare: [
     { brand: "Philips", format: t("Depilador", "Hair removal"), embed: "https://www.canva.com/design/DAHcxcZfmAk/fnT5zt-3EPfftgfIwntHew/view?embed", badge: t("+500 mil views", "500K+ views"), views: 500000 },
     { brand: "Philips", format: t("Depilador", "Hair removal"), embed: "https://www.canva.com/design/DAHcxdJKkq0/-hOK9kKuFBEQrZzabksn7Q/view?embed", badge: t("+300 mil views", "300K+ views"), views: 300000 },
     { brand: "Banho Premium", embed: "https://www.canva.com/design/DAHcxceQprQ/KxL9aCnVHLgRTJsI9MiAoQ/view?embed" },

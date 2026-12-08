@@ -1,7 +1,7 @@
 # Portfólio UGC — Loren Martins
 
 > Site-portfólio para a criadora de conteúdo **Loren Martins**, de São José dos Campos (SP), 26 anos.
-> Nichos, na ordem das abas: beleza, bodycare & autocuidado, tech & educação, experiências, moda & acessórios, bem-estar & fit, bebidas & drinks e pet (e Black Friday, em primeiro, só em outubro e novembro).
+> Nichos, na ordem das abas: beleza & autocuidado, tech & educação, experiências, moda & acessórios, bem-estar & fit, bebidas & drinks e pet (e Black Friday, em primeiro, só em outubro e novembro).
 
 ---
 
