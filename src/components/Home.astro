@@ -67,7 +67,8 @@ const niches = [
   // temporário: aba e botão só aparecem de 1º de outubro a 30 de novembro (e abrem primeiro), junto com a faixa do topo (ver script no fim).
   // A aba junta sozinha todos os vídeos com a etiqueta "Black Friday", de qualquer nicho
   { id: "black-friday", label: "Black Friday" },
-  { id: "beleza", label: t("Beleza & Autocuidado", "Beauty & Self-Care") },
+  { id: "beleza", label: t("Beleza", "Beauty") },
+  { id: "bodycare", label: t("Bodycare & Autocuidado", "Body Care & Self-Care") },
   { id: "tech", label: t("Tech & Educação", "Tech & Education") },
   { id: "experiencias", label: t("Experiências", "Experiences") },
   { id: "moda", label: t("Moda & Acessórios", "Fashion & Accessories") },
@@ -95,17 +96,19 @@ const realVideos: Record<string, Partial<Video>[]> = {
     { brand: "Rosa Selvagem", src: "/videos/beleza-rosa-selvagem.mp4" },
     { brand: "Bianco", src: "/videos/beleza-bianco.mp4" },
     { brand: "CMC Lab", src: "/videos/beleza-cmc-lab.mp4" },
-    { brand: "Banho Premium", embed: "https://www.canva.com/design/DAHcxRkm8l8/mxye2m3zh_3_Uof0wzxhMg/view?embed" },
+  ],
+  bodycare: [
+    { brand: "Philips", format: t("Depilador", "Hair removal"), embed: "https://www.canva.com/design/DAHcxcZfmAk/fnT5zt-3EPfftgfIwntHew/view?embed", badge: t("+500 mil views", "500K+ views"), views: 500000 },
+    { brand: "Philips", format: t("Depilador", "Hair removal"), embed: "https://www.canva.com/design/DAHcxdJKkq0/-hOK9kKuFBEQrZzabksn7Q/view?embed", badge: t("+300 mil views", "300K+ views"), views: 300000 },
     { brand: "Banho Premium", embed: "https://www.canva.com/design/DAHcxceQprQ/KxL9aCnVHLgRTJsI9MiAoQ/view?embed" },
-    { brand: "Philips", embed: "https://www.canva.com/design/DAHcxcZfmAk/fnT5zt-3EPfftgfIwntHew/view?embed" },
-    { brand: "Philips", embed: "https://www.canva.com/design/DAHcxW-9fy8/4ADA-tnCwa1aDyC2R05OdA/view?embed" },
+    { brand: "Banho Premium", embed: "https://www.canva.com/design/DAHcxRkm8l8/mxye2m3zh_3_Uof0wzxhMg/view?embed" },
   ],
   "bem-estar": [
     { brand: "Feelin", src: "/videos/bem-estar-feelin.mp4", badge: "Black Friday", first: true },
     { brand: "Marmitas da Deby", src: "/videos/bem-estar-marmitas-deby.mp4" },
     { brand: "Thermolife", src: "/videos/lifestyle-thermolife.mp4" },
     { brand: "Marmitas da Deby", src: "/videos/bem-estar-marmitas-deby-2.mp4" },
-    { brand: "Marmitas da Deby", embed: "https://www.canva.com/design/DAHcxdJKkq0/-hOK9kKuFBEQrZzabksn7Q/view?embed" },
+    { brand: "Marmitas da Deby", embed: "https://www.canva.com/design/DAHcxe6ftQk/zjZj8IbxRWHMXs80tsDJGQ/view?embed" },
     { brand: "Authentic Nutri", format: t("Colágeno", "Collagen"), src: "/videos/bem-estar-authentic-nutri-colageno.mp4", badge: "Aesthetic" },
     { brand: "Authentic Nutri", src: "/videos/bem-estar-authentic-nutri.mp4" },
   ],
@@ -114,7 +117,6 @@ const realVideos: Record<string, Partial<Video>[]> = {
     { brand: "Stapellia Moda", src: "/videos/moda-stapellia.mp4" },
     { brand: "Arara Sport", src: "https://lorenmartins.my.canva.site/_assets/video/297213cddf4782496d1d5e4dca9d5255.mp4", badge: "Aesthetic" },
     { brand: "Peça Rara", src: "/videos/moda-peca-rara.mp4", badge: "Black Friday" },
-    { brand: "Bomos Wear", embed: "https://www.canva.com/design/DAHcxe6ftQk/zjZj8IbxRWHMXs80tsDJGQ/view?embed", badge: "Black Friday" },
     { brand: "Loungerie", src: "/videos/moda-loungerie.mp4" },
     { brand: "Chico Rei", src: "/videos/moda-chico-rei.mp4", badge: "Festival" },
     { brand: "Basic", src: "/videos/moda-basic.mp4" },
@@ -127,6 +129,7 @@ const realVideos: Record<string, Partial<Video>[]> = {
     { brand: "Hey Harper", src: "/videos/acessorios-hey-harper-2.mp4" },
     { brand: "Hoy Óculos", src: "/videos/acessorios-hoy.mp4", badge: "Aesthetic" },
     { brand: "Hey Harper", src: "/videos/acessorios-hey-harper-3.mp4" },
+    { brand: "Hey Harper", src: "/videos/cases-hey-harper.mp4" },
   ],
   experiencias: [
     { brand: "Mercure Hotel", src: "/videos/experiencias-mercure-2.mp4", first: true },
@@ -273,7 +276,7 @@ const salesCases = [
     brand: "Hey Harper",
     logo: "/images/logos/hey-harper-selo.png",
     tag: t("Acessórios · vídeo para anúncio", "Accessories · ad creative"),
-    src: "/videos/cases-hey-harper.mp4",
+    embed: "https://www.canva.com/design/DAHcxbgpE0I/gERDkJrh6u7cWI4Gaf0Ojw/view?embed",
     text: t(
       "Com $70,21 investidos em anúncio, esse vídeo gerou $220,91 em compras no site da marca, e 40% das visitas foram de novos visitantes.",
       "With $70.21 in ad spend, this video generated $220.91 in website purchases, and 40% of visits came from new visitors."
@@ -556,7 +559,7 @@ const linkOr = (url: string) => url || "#contato";
           {salesCases.map((c, i) => (
             <article data-reveal style={`--reveal-delay: ${i * 120}ms;`} class="hard-shadow grid gap-6 max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start rounded-[28px] border-[1.5px] border-wine bg-offwhite p-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:p-6">
               <div data-card class="relative mx-auto w-full max-w-[240px] self-start sm:max-w-none">
-                <VideoFrame label={c.brand} src={c.src} poster={posterOf(c.src)} class="rounded-2xl bg-rose" />
+                <VideoFrame label={c.brand} src={c.src} embed={c.embed} poster={posterOf(c.src)} class="rounded-2xl bg-rose" />
                 <img src={c.logo} alt="" width="96" height="96" data-card-cover class="absolute -bottom-4 -left-4 z-10 h-16 w-16 rounded-full border-[1.5px] border-wine object-cover sm:h-20 sm:w-20" />
               </div>
               <div class="flex flex-col gap-4">
