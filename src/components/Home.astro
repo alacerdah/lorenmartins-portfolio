@@ -84,6 +84,7 @@ const niches = [
 type Video = { niche: string; brand: string; format: string; src?: string; permalink?: string; embed?: string; poster?: string; first?: boolean; badge?: string | string[]; views?: number };
 const realVideos: Record<string, Partial<Video>[]> = {
   beleza: [
+    { brand: "Palmer's", src: "/videos/beleza-palmers.mp4", first: true },
     { brand: "Color Wow", src: "/videos/autocuidado-color-wow.mp4", first: true },
     { brand: "Banho Premium", src: "/videos/beleza-banho-premium.mp4", first: true },
     { brand: "Neutrogena", src: "/videos/autocuidado-neutrogena.mp4", badge: "Aesthetic", first: true },
