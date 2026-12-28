@@ -1,7 +1,7 @@
 ---
 // seção "Mídia kit" do portfólio: números do Instagram + redes.
 // Os números ficam em src/data/instagram.json. O robô do GitHub (.github/workflows/instagram.yml) atualiza esse arquivo
-// toda semana pela API da Meta; dá pra editar à mão também (mantenha `collectedAt` com a data da coleta).
+// toda semana pela API da Meta; dá pra editar à mão também (mantenha `collectedAt` com a data da coleta; ela fica só no arquivo, não aparece no site).
 import Sparkle from './Sparkle.astro';
 import ig from '../data/instagram.json';
 
@@ -23,17 +23,11 @@ const short = (n: number) => {
   return fmt(n);
 };
 
-const [yy, mm, dd] = ig.collectedAt.split("-").map(Number);
-const collected = new Date(Date.UTC(yy, mm - 1, dd));
-const DATA = {
-  pt: collected.toLocaleDateString("pt-BR", { timeZone: "UTC" }),
-  en: collected.toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }),
-};
 const followers = ig.followers;
 const m = ig.last30Days;
 
 
-// público (app do Instagram > Painel > Público)
+// público = seguidores (app do Instagram > Painel > Público)
 const a = ig.audience;
 const ages = a.ages as Record<string, number>;
 const ageBars = Object.entries(ages).filter(([, v]) => v >= 1).sort((x, y) => y[1] - x[1]).map(([k, v]) => ({ label: k.replace("-", "–"), value: v }));
@@ -53,6 +47,7 @@ const bigStats = [
   { tag: "Instagram", value: short(m.views), label: t("Visualizações mensais", "Monthly views") },
   { tag: "Instagram", value: short(m.interactions), label: t("Interações", "Interactions") },
 ];
+// média por Reel de (curtidas + comentários + compartilhamentos + salvamentos) ÷ contas alcançadas
 const engagement = `${m.reelsEngagementPct.toLocaleString(locale, { maximumFractionDigits: 2 })}%`;
 
 const handle = "@bylorenmartins";
@@ -101,7 +96,7 @@ const card = "rounded-[28px] border-[1.5px] border-wine bg-offwhite p-5 sm:p-7";
         <!-- público -->
         <div class="grid gap-5 md:grid-cols-2">
           <div class="flex flex-col gap-2 rounded-2xl border-[1.5px] border-wine bg-rose p-5 shadow-[5px_5px_0_var(--color-wine)]">
-            <p class="font-display text-3xl leading-none text-wine italic">{t("Quem me assiste", "Who watches me")}</p>
+            <p class="font-display text-3xl leading-none text-wine italic">{t("Quem me segue", "Who follows me")}</p>
             <p class="text-wine-deep">{t("um público feminino, adulto e brasileiro", "a female, adult, Brazilian audience")}</p>
             <ul class="mt-1 flex flex-col gap-1">
               {audienceLines.map((l) => <li class="flex items-center gap-2"><Sparkle class="h-3.5 w-3.5 shrink-0 text-wine" />{l}</li>)}
@@ -121,7 +116,6 @@ const card = "rounded-[28px] border-[1.5px] border-wine bg-offwhite p-5 sm:p-7";
             <p class="mt-1 text-center text-xs text-wine-soft">{t("Top cidades", "Top cities")}: {topCities}</p>
           </figure>
         </div>
-        <p class="-mt-2 text-xs text-wine-soft">{t(`Insights do Instagram · últimos 30 dias · dados de ${DATA.pt}`, `Instagram Insights · last 30 days · data from ${DATA.en}`)}</p>
 
         <a href={instagram} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-wine px-6 font-semibold text-offwhite transition-transform hover:-translate-y-0.5">
           {t("Seguir no Instagram", "Follow on Instagram")}

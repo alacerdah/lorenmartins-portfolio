@@ -112,6 +112,8 @@ O sistema de abas é genérico via `data-tab` e `data-panel`:
 
 O robô `.github/workflows/instagram.yml` roda toda segunda (ou na hora, em Actions > "Atualizar mídia kit" > Run workflow) e usa os segredos `IG_USER_ID` e `IG_ACCESS_TOKEN` do GitHub (Settings > Secrets and variables > Actions). Ele nunca inventa número: métrica que a API não devolver mantém o valor antigo, e com token inválido o job falha (o GitHub avisa por e-mail) e o site continua com os números da última coleta. Os números também podem ser editados à mão em `src/data/instagram.json`.
 
+O engajamento (`reelsEngagementPct`) é a média por Reel de (curtidas + comentários + compartilhamentos + salvamentos) ÷ contas alcançadas; até 30/11/2026 era ÷ visualizações. A data da coleta (`collectedAt`) fica só no arquivo: a linha de rodapé do cartão saiu em 28/12/2026.
+
 ## Contato
 
 Sem formulário: todo contato (marca ou aluna) acontece direto por WhatsApp, e-mail ou Instagram/TikTok, pelos botões da seção de contato. O pop-up de "tabela de investimento" e o formulário final de contato (que usavam Web3Forms) foram removidos — dá preferência pra marca falar direto com a Loren.

@@ -46,7 +46,6 @@ async function attempt(label, fn) {
 }
 
 const round1 = (n) => Math.round(n * 10) / 10;
-const round2 = (n) => Math.round(n * 100) / 100;
 
 const now = Math.floor(Date.now() / 1000);
 const since = now - 30 * 86400;
@@ -71,27 +70,25 @@ async function demographics(breakdown) {
   return Object.fromEntries(results.map((r) => [r.dimension_values[0], r.value]));
 }
 
-// taxa de engajamento dos Reels dos últimos 30 dias: (curtidas + comentários + compartilhamentos + salvamentos) ÷ views
+// engajamento médio por Reel nos últimos 30 dias: média de (curtidas + comentários + compartilhamentos + salvamentos) ÷ contas alcançadas de cada Reel
 async function reelsEngagement() {
-  let interactions = 0, views = 0, count = 0;
+  const rates = [];
   let page = await get(`${IG_USER_ID}/media`, { fields: "id,media_product_type,timestamp", limit: 50 });
   for (;;) {
     for (const m of page.data ?? []) {
       if (Date.parse(m.timestamp) / 1000 < since) { page = null; break; }
       if (m.media_product_type !== "REELS") continue;
-      const ins = await get(`${m.id}/insights`, { metric: "views,likes,comments,shares,saved" });
+      const ins = await get(`${m.id}/insights`, { metric: "reach,likes,comments,shares,saved" });
       const v = Object.fromEntries((ins.data ?? []).map((d) => [d.name, d.values?.[0]?.value ?? 0]));
-      views += v.views ?? 0;
-      interactions += (v.likes ?? 0) + (v.comments ?? 0) + (v.shares ?? 0) + (v.saved ?? 0);
-      count++;
+      if (v.reach) rates.push(((v.likes ?? 0) + (v.comments ?? 0) + (v.shares ?? 0) + (v.saved ?? 0)) / v.reach);
     }
     const next = page?.paging?.next;
     if (!next) break;
     const res = await fetch(next);
     page = await res.json();
   }
-  if (!count || !views) throw new Error("nenhum Reel com views nos últimos 30 dias");
-  return round2((interactions / views) * 100);
+  if (!rates.length) throw new Error("nenhum Reel com alcance nos últimos 30 dias");
+  return round1((rates.reduce((x, y) => x + y, 0) / rates.length) * 100);
 }
 
 const data = JSON.parse(await readFile(FILE, "utf8"));
